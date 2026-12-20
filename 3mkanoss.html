@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anoss English PRO | تعلم الإنجليزية</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: #121214;
+      color: #f4f4f5;
+    }
+    .perspective { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.6s; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .backface-hidden { backface-visibility: hidden; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- الهيدر -->
+  <header class="bg-[#1a1a1e] border-b border-zinc-800 px-4 py-3 sticky top-0 z-50">
+    <div class="max-w-4xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-extrabold text-lg">A</div>
+        <div>
+          <h1 class="font-bold text-base leading-tight">Anoss English</h1>
+          <span id="dbStatus" class="text-[11px] text-emerald-400">● متصل بـ Firebase</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="bg-zinc-800 px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1.5">
+          🔥 <span id="userStreak">1</span> ستريك
+        </div>
+        <div class="bg-zinc-800 px-3 py-1 rounded-full text-sm font-semibold">
+          ⭐ <span id="userScore">0</span> نقطة
+        </div>
+        <button onclick="openNameModal()" class="bg-zinc-800 hover:bg-zinc-700 px-3 py-1 rounded-full text-sm" id="playerNameBtn">
+          👤 ضيف
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-4xl w-full mx-auto p-4">
+
+    <!-- التبويبات -->
+    <nav class="grid grid-cols-4 gap-2 mb-6 bg-[#1a1a1e] p-1.5 rounded-xl border border-zinc-800">
+      <button onclick="switchTab('cards')" id="tab-cards" class="tab-btn py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white">البطاقات</button>
+      <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn py-2 rounded-lg text-sm font-bold text-zinc-400 hover:text-white">الاختبار</button>
+      <button onclick="switchTab('daily')" id="tab-daily" class="tab-btn py-2 rounded-lg text-sm font-bold text-zinc-400 hover:text-white">التحدي اليومي</button>
+      <button onclick="switchTab('leaderboard')" id="tab-leaderboard" class="tab-btn py-2 rounded-lg text-sm font-bold text-zinc-400 hover:text-white">المتصدرين</button>
+    </nav>
+
+    <!-- قسم البطاقات -->
+    <section id="section-cards" class="space-y-6">
+      <!-- شريط التصنيفات المفضلة -->
+      <div class="flex justify-between items-center bg-[#1a1a1e] p-2 rounded-xl border border-zinc-800 text-xs">
+        <div class="flex gap-1 overflow-x-auto">
+          <button onclick="filterCategory('all')" id="cat-all" class="cat-btn bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-bold">الكل</button>
+          <button onclick="filterCategory('Travel')" class="cat-btn bg-zinc-800 text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg">السفر</button>
+          <button onclick="filterCategory('Daily')" class="cat-btn bg-zinc-800 text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg">الحياة اليومية</button>
+        </div>
+        <button onclick="toggleFavorite()" id="favBtn" class="bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 rounded-lg text-zinc-400 hover:text-amber-400">
+          ★ المفضلة
+        </button>
+      </div>
+
+      <div class="text-center text-sm text-zinc-400">اضغط على البطاقة لقلبها ورؤية الترجمة</div>
+      <div class="perspective max-w-md mx-auto cursor-pointer" onclick="flipCard()">
+        <div id="flashcard" class="preserve-3d relative w-full h-64">
+          <!-- الوجه الأمامي -->
+          <div class="backface-hidden absolute inset-0 bg-[#1e1e24] border border-zinc-700 rounded-2xl flex flex-col items-center justify-center p-6 shadow-xl">
+            <span class="text-xs text-indigo-400 mb-2 font-semibold uppercase tracking-wider" id="cardCat">English</span>
+            <h2 id="cardWord" class="text-4xl font-extrabold text-white mb-4">Achieve</h2>
+            <button onclick="event.stopPropagation(); speakWord()" class="bg-zinc-800 hover:bg-zinc-700 px-4 py-1.5 rounded-full text-sm flex items-center gap-1">
+              🔊 نطق الكلمة
+            </button>
+          </div>
+          <!-- الوجه الخلفي -->
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigo-950 border border-indigo-700 rounded-2xl flex flex-col items-center justify-center p-6 shadow-xl text-center">
+            <span class="text-xs text-indigo-300 mb-2 font-semibold">المعنى بالعربي</span>
+            <h2 id="cardMeaning" class="text-3xl font-bold text-white mb-3">يُحقّق / يُنجِز</h2>
+            <p id="cardExample" class="text-sm text-indigo-200 dir-ltr">You can achieve your goals.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center gap-4">
+        <button onclick="prevCard()" class="bg-zinc-800 hover:bg-zinc-700 px-6 py-2.5 rounded-xl font-bold">السابق</button>
+        <span id="cardCounter" class="flex items-center text-sm text-zinc-400 font-semibold">1 / 6</span>
+        <button onclick="nextCard()" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2.5 rounded-xl font-bold">التالي</button>
+      </div>
+    </section>
+
+    <!-- قسم الاختبار -->
+    <section id="section-quiz" class="hidden max-w-md mx-auto">
+      <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-6 shadow-xl">
+        <div class="flex justify-between items-center mb-4">
+          <span class="text-xs bg-indigo-600/20 text-indigo-400 px-2.5 py-1 rounded-full font-bold">سؤال سريع (+10 نقاط)</span>
+          <span id="quizTimer" class="bg-rose-950 text-rose-300 px-3 py-0.5 rounded-full text-xs font-bold font-mono">15s</span>
+          <span id="quizFeedback" class="text-sm font-bold"></span>
+        </div>
+        <h3 class="text-zinc-400 text-sm mb-1">ما معنى الكلمة التالية؟</h3>
+        <h2 id="quizWord" class="text-3xl font-extrabold text-white mb-6 text-center py-4 bg-zinc-900/50 rounded-xl">Resilient</h2>
+        <div id="quizOptions" class="grid grid-cols-1 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- قسم التحدي اليومي -->
+    <section id="section-daily" class="hidden max-w-md mx-auto">
+      <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-6 shadow-xl text-center">
+        <div class="text-4xl mb-2">🔥</div>
+        <h2 class="text-2xl font-bold mb-2">التحدي اليومي</h2>
+        <p class="text-sm text-zinc-400 mb-6">اكتب معنى الكلمة الإنجليزية التالية لتحصل على +25 نقطة فورية!</p>
+        <div class="bg-zinc-900 py-4 rounded-xl mb-4">
+          <span id="dailyWord" class="text-3xl font-extrabold text-indigo-400">Success</span>
+        </div>
+        <input type="text" id="dailyInput" placeholder="اكتب المعنى بالعربي هنا..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-center mb-4 focus:outline-none focus:border-indigo-500">
+        <button onclick="checkDaily()" id="dailyBtn" class="w-full bg-indigo-600 hover:bg-indigo-500 py-3 rounded-xl font-bold">تحقق من الإجابة</button>
+        <p id="dailyMsg" class="mt-3 text-sm font-bold"></p>
+      </div>
+    </section>
+
+    <!-- قسم المتصدرين -->
+    <section id="section-leaderboard" class="hidden max-w-md mx-auto">
+      <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-6 shadow-xl">
+        <div class="flex justify-between items-center mb-4">
+          <h2 class="text-xl font-bold">🏆 قائمة المتصدرين</h2>
+          <button onclick="loadLeaderboard()" class="text-xs bg-zinc-800 hover:bg-zinc-700 px-3 py-1 rounded-lg">تحديث</button>
+        </div>
+        <div id="leaderboardList" class="space-y-2">
+          <p class="text-center text-zinc-500 py-6 text-sm">جاري تحميل القائمة من Firebase...</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تسجيل الدخول وتغيير الاسم -->
+  <div id="nameModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
+    <div class="bg-[#1e1e24] border border-zinc-700 rounded-2xl p-6 w-full max-w-sm">
+      <h3 class="text-lg font-bold mb-1">تسجيل الدخول / الاسم</h3>
+      <p class="text-xs text-zinc-400 mb-4">اربط حسابك لتسجيل الستريك والنقاط بشكل دائم</p>
+      
+      <button onclick="loginWithGoogle()" class="w-full bg-white text-zinc-900 font-bold py-2.5 rounded-xl mb-4 hover:bg-zinc-200 transition">
+        G تسجيل الدخول بحساب Google
+      </button>
+
+      <div class="text-center text-zinc-500 text-xs mb-4">أو استخدم اسماً في لوحة المتصدرين</div>
+
+      <input type="text" id="nameInput" placeholder="مثال: ANOSS" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 mb-4 focus:outline-none focus:border-indigo-500">
+      <div class="flex gap-2">
+        <button onclick="savePlayerName()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 py-2 rounded-xl font-bold">حفظ</button>
+        <button onclick="closeNameModal()" class="flex-1 bg-zinc-800 hover:bg-zinc-700 py-2 rounded-xl font-bold">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, doc, setDoc, getDocs, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBjQ8H3EV7RuRIwSNI1jvyotDPEeLWLfw8",
+      authDomain: "anossenglish.firebaseapp.com",
+      projectId: "anossenglish",
+      storageBucket: "anossenglish.firebasestorage.app",
+      messagingSenderId: "91727245888",
+      appId: "1:91727245888:web:63aba82d1c9cb79ce7e5a5",
+      measurementId: "G-27FJPL58J7"
+    };
+
+    let db = null;
+    let auth = null;
+    try {
+      const app = initializeApp(firebaseConfig);
+      db = getFirestore(app);
+      auth = getAuth(app);
+      document.getElementById("dbStatus").textContent = "● متصل بـ Firebase";
+    } catch (e) {
+      document.getElementById("dbStatus").textContent = "● وضع محلي";
+      document.getElementById("dbStatus").className = "text-[11px] text-amber-400";
+    }
+
+    // نظام الستريك (Streak)
+    function updateStreak() {
+      const lastLogin = localStorage.getItem("anoss_last_login");
+      const today = new Date().toDateString();
+      let streak = parseInt(localStorage.getItem("anoss_streak") || "1");
+
+      if (lastLogin !== today) {
+        if (lastLogin) {
+          const yesterday = new Date();
+          yesterday.setDate(yesterday.getDate() - 1);
+          if (lastLogin === yesterday.toDateString()) {
+            streak++;
+          } else {
+            streak = 1;
+          }
+        }
+        localStorage.setItem("anoss_last_login", today);
+        localStorage.setItem("anoss_streak", streak);
+      }
+      document.getElementById("userStreak").textContent = streak;
+    }
+
+    // توسيع قائمة الكلمات بمستويات السفر والحياة اليومية
+    const fullVocab = [
+      { word: "Achieve", meaning: "يحقق", example: "You can achieve your goals.", cat: "Daily" },
+      { word: "Resilient", meaning: "مرن / صامد", example: "He is resilient in hard times.", cat: "Daily" },
+      { word: "Focus", meaning: "تركيز", example: "Keep your focus on the task.", cat: "Daily" },
+      { word: "Improve", meaning: "يتحسن / يطور", example: "Practice helps you improve.", cat: "Daily" },
+      { word: "Confidence", meaning: "ثقة بالنفس", example: "Speak with confidence.", cat: "Daily" },
+      { word: "Journey", meaning: "رحلة", example: "Learning is a long journey.", cat: "Daily" },
+      { word: "Airport", meaning: "مطار", example: "We arrived at the airport early.", cat: "Travel" },
+      { word: "Passport", meaning: "جواز سفر", example: "Don't forget to pack your passport.", cat: "Travel" },
+      { word: "Reservation", meaning: "حجز", example: "I have a hotel reservation.", cat: "Travel" },
+      { word: "Destination", meaning: "وجهة سفر", example: "What is your final destination?", cat: "Travel" },
+      { word: "Direction", meaning: "اتجاه", example: "Could you give me directions?", cat: "Travel" },
+      { word: "Luggage", meaning: "أمتعة / حقائب", example: "Please check your luggage.", cat: "Travel" }
+    ];
+
+    let currentVocab = [...fullVocab];
+    let favorites = new Set(JSON.parse(localStorage.getItem("anoss_favs") || "[]"));
+
+    let playerName = localStorage.getItem("anoss_name") || "ضيف";
+    let userScore = parseInt(localStorage.getItem("anoss_score") || "0");
+    let currentCard = 0;
+
+    let quizTimer = null;
+    let secondsLeft = 15;
+
+    document.getElementById("playerNameBtn").textContent = "👤 " + playerName;
+    document.getElementById("userScore").textContent = userScore;
+    updateStreak();
+
+    // المصادقة بـ Google
+    window.loginWithGoogle = async function() {
+      if (!auth) return;
+      try {
+        const provider = new GoogleAuthProvider();
+        const result = await signInWithPopup(auth, provider);
+        const name = result.user.displayName || "عضو جوجل";
+        playerName = name;
+        localStorage.setItem("anoss_name", name);
+        document.getElementById("playerNameBtn").textContent = "👤 " + name;
+        syncScore();
+        closeNameModal();
+      } catch (err) {
+        console.error("Login failed:", err);
+      }
+    };
+
+    // حفظ النقاط
+    async function syncScore() {
+      localStorage.setItem("anoss_score", userScore);
+      document.getElementById("userScore").textContent = userScore;
+      if (db && playerName !== "ضيف") {
+        try {
+          await setDoc(doc(db, "leaderboard", playerName), {
+            name: playerName,
+            score: userScore,
+            updatedAt: new Date().toISOString()
+          });
+        } catch (err) {
+          console.warn("Firebase save error:", err);
+        }
+      }
+    }
+
+    // المتصدرين
+    window.loadLeaderboard = async function() {
+      const listEl = document.getElementById("leaderboardList");
+      if (!db) return;
+      try {
+        const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(10));
+        const snap = await getDocs(q);
+        let html = "";
+        let rank = 1;
+        snap.forEach((docSnap) => {
+          const data = docSnap.data();
+          const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
+          html += `
+            <div class="flex items-center justify-between bg-zinc-900/70 px-4 py-3 rounded-xl border border-zinc-800">
+              <div class="flex items-center gap-3">
+                <span class="font-bold w-6 text-center">${medal}</span>
+                <span class="font-bold">${data.name}</span>
+              </div>
+              <span class="text-indigo-400 font-extrabold">${data.score} نقطة</span>
+            </div>`;
+          rank++;
+        });
+        listEl.innerHTML = html;
+      } catch (err) {
+        listEl.innerHTML = `<p class="text-center text-amber-400 py-4 text-xs">تأكد من تفعيل Firestore.</p>`;
+      }
+    };
+
+    // التنقل بين التبويبات
+    window.switchTab = function(tab) {
+      if (quizTimer) clearInterval(quizTimer);
+      ["cards", "quiz", "daily", "leaderboard"].forEach(t => {
+        document.getElementById("section-" + t).classList.add("hidden");
+        const btn = document.getElementById("tab-" + t);
+        btn.classList.remove("bg-indigo-600", "text-white");
+        btn.classList.add("text-zinc-400");
+      });
+      document.getElementById("section-" + tab).classList.remove("hidden");
+      const activeBtn = document.getElementById("tab-" + tab);
+      activeBtn.classList.add("bg-indigo-600", "text-white");
+      activeBtn.classList.remove("text-zinc-400");
+      if (tab === "quiz") loadQuiz();
+      if (tab === "leaderboard") window.loadLeaderboard();
+    };
+
+    // فلتر التصنيفات والمفضلة
+    window.filterCategory = (cat) => {
+      document.querySelectorAll(".cat-btn").forEach(b => {
+        b.className = "cat-btn bg-zinc-800 text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg";
+      });
+      document.getElementById("cat-" + cat).className = "cat-btn bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-bold";
+      
+      if (cat === "all") currentVocab = [...fullVocab];
+      else currentVocab = fullVocab.filter(i => i.cat === cat);
+      
+      currentCard = 0;
+      renderCard();
+    };
+
+    window.toggleFavorite = () => {
+      const btn = document.getElementById("favBtn");
+      const currentWord = currentVocab[currentCard].word;
+      if (favorites.has(currentWord)) {
+        favorites.delete(currentWord);
+        btn.classList.remove("text-amber-400");
+        btn.classList.add("text-zinc-400");
+      } else {
+        favorites.add(currentWord);
+        btn.classList.add("text-amber-400");
+        btn.classList.remove("text-zinc-400");
+      }
+      localStorage.setItem("anoss_favs", JSON.stringify([...favorites]));
+    };
+
+    // البطاقات
+    function renderCard() {
+      if (currentVocab.length === 0) {
+        document.getElementById("cardWord").textContent = "لا توجد كلمات";
+        return;
+      }
+      const item = currentVocab[currentCard];
+      document.getElementById("flashcard").classList.remove("rotate-y-180");
+      document.getElementById("cardWord").textContent = item.word;
+      document.getElementById("cardMeaning").textContent = item.meaning;
+      document.getElementById("cardExample").textContent = item.example;
+      document.getElementById("cardCat").textContent = item.cat === "Travel" ? "✈️ السفر" : "🏠 الحياة اليومية";
+      document.getElementById("cardCounter").textContent = `${currentCard + 1} / ${currentVocab.length}`;
+
+      const favBtn = document.getElementById("favBtn");
+      if (favorites.has(item.word)) favBtn.classList.add("text-amber-400");
+      else favBtn.classList.remove("text-amber-400");
+    }
+    window.flipCard = () => document.getElementById("flashcard").classList.toggle("rotate-y-180");
+    window.nextCard = () => { currentCard = (currentCard + 1) % currentVocab.length; renderCard(); };
+    window.prevCard = () => { currentCard = (currentCard - 1 + currentVocab.length) % currentVocab.length; renderCard(); };
+    window.speakWord = () => {
+      const u = new SpeechSynthesisUtterance(currentVocab[currentCard].word);
+      u.lang = "en-US";
+      speechSynthesis.speak(u);
+    };
+
+    // الاختبار مع مؤقت (Quiz Timer)
+    function loadQuiz() {
+      if (quizTimer) clearInterval(quizTimer);
+      secondsLeft = 15;
+      document.getElementById("quizTimer").textContent = secondsLeft + "s";
+      
+      const item = fullVocab[Math.floor(Math.random() * fullVocab.length)];
+      document.getElementById("quizWord").textContent = item.word;
+      document.getElementById("quizFeedback").textContent = "";
+      
+      let options = [item.meaning];
+      while (options.length < 4) {
+        const rand = fullVocab[Math.floor(Math.random() * fullVocab.length)].meaning;
+        if (!options.includes(rand)) options.push(rand);
+      }
+      options.sort(() => Math.random() - 0.5);
+      const box = document.getElementById("quizOptions");
+      box.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 py-3 rounded-xl font-bold transition";
+        btn.textContent = opt;
+        btn.onclick = () => {
+          clearInterval(quizTimer);
+          if (opt === item.meaning) {
+            userScore += 10;
+            syncScore();
+            document.getElementById("quizFeedback").textContent = "إجابة صحيحة! +10";
+            document.getElementById("quizFeedback").className = "text-sm font-bold text-emerald-400";
+            setTimeout(loadQuiz, 900);
+          } else {
+            document.getElementById("quizFeedback").textContent = "خطأ، حاول مرة أخرى";
+            document.getElementById("quizFeedback").className = "text-sm font-bold text-rose-400";
+          }
+        };
+        box.appendChild(btn);
+      });
+
+      quizTimer = setInterval(() => {
+        secondsLeft--;
+        document.getElementById("quizTimer").textContent = secondsLeft + "s";
+        if (secondsLeft <= 0) {
+          clearInterval(quizTimer);
+          document.getElementById("quizFeedback").textContent = "انتهى الوقت!";
+          document.getElementById("quizFeedback").className = "text-sm font-bold text-amber-400";
+          setTimeout(loadQuiz, 1000);
+        }
+      }, 1000);
+    }
+
+    // التحدي اليومي
+    window.checkDaily = function() {
+      const val = document.getElementById("dailyInput").value.trim();
+      const msg = document.getElementById("dailyMsg");
+      if (val.includes("نجاح")) {
+        if (!localStorage.getItem("anoss_daily_done")) {
+          userScore += 25;
+          localStorage.setItem("anoss_daily_done", "1");
+          syncScore();
+          msg.textContent = "ممتاز! حصلت على +25 نقطة 🎉";
+        } else {
+          msg.textContent = "إجابة صحيحة! (لقد أخذت نقاط التحدي مسبقاً)";
+        }
+        msg.className = "mt-3 text-sm font-bold text-emerald-400";
+      } else {
+        msg.textContent = "حاول مرة أخرى!";
+        msg.className = "mt-3 text-sm font-bold text-amber-400";
+      }
+    };
+
+    // الاسم
+    window.openNameModal = () => {
+      document.getElementById("nameInput").value = playerName === "ضيف" ? "" : playerName;
+      document.getElementById("nameModal").classList.remove("hidden");
+    };
+    window.closeNameModal = () => document.getElementById("nameModal").classList.add("hidden");
+    window.savePlayerName = () => {
+      const n = document.getElementById("nameInput").value.trim();
+      if (n) {
+        playerName = n;
+        localStorage.setItem("anoss_name", n);
+        document.getElementById("playerNameBtn").textContent = "👤 " + n;
+        syncScore();
+      }
+      closeNameModal();
+    };
+
+    renderCard();
+  </script>
+</body>
+</html>
