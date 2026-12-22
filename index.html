@@ -67,7 +67,7 @@
     margin-bottom:20px;
     flex-wrap:wrap;
   }
-  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:var(--primary)}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:var(--primary);user-select:none}
   .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block}
   .pills{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
   .pill{
@@ -236,8 +236,8 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebas
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, deleteDoc, collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-// ضع إيميلك هنا ليظهر لك زر لوحة الأدمن
-const ADMIN_EMAILS = ['YOUR_EMAIL@gmail.com'];
+const ADMIN_CODE = 'aa776676';
+let adminUnlocked = sessionStorage.getItem('itqan_admin') === '1';
 
 const firebaseConfig = {
   apiKey: "AIzaSyBjQ8H3EV7RuRIwSNI1jvyotDPEeLWLfw8",
@@ -258,7 +258,7 @@ try {
   getRedirectResult(auth).catch(()=>{});
 } catch {}
 
-const KEY = 'itqan_glass_v1';
+const KEY = 'itqan_glass_v2';
 const LEVELS = [
   { id: 'A1', label: 'مبتدئ A1' },
   { id: 'A2', label: 'أساسي A2' },
@@ -319,9 +319,7 @@ let currentUser = null;
 let sIdx = 0, placed = [], checkMsg = '', dIdx = 0, dMsg = '';
 let pool = SENTENCES[sIdx].words.map((w,i)=>({w,i})).sort(()=>Math.random()-0.5);
 
-function isAdmin(){
-  return !!currentUser?.email && ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(currentUser.email.toLowerCase());
-}
+function isAdmin(){ return adminUnlocked; }
 function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toast(msg){
@@ -338,12 +336,21 @@ function speak(text){
 
 async function signInGoogle(){
   if(!auth) return toast('تعذر تهيئة Firebase Auth');
-  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   try {
-    if(isMobile) await signInWithRedirect(auth, provider);
-    else { await signInWithPopup(auth, provider); toast('تم تسجيل الدخول'); }
+    await signInWithPopup(auth, provider);
+    toast('تم تسجيل الدخول');
   } catch (e) {
-    toast(`فشل الدخول: ${e?.code || 'تحقق من الإعدادات'}`);
+    const code = e?.code || 'unknown';
+    if(code === 'auth/popup-blocked' || code === 'auth/operation-not-supported-in-this-environment'){
+      try {
+        await signInWithRedirect(auth, provider);
+        return;
+      } catch (re) {
+        toast(`فشل التحويل: ${re?.code || 'error'}`);
+        return;
+      }
+    }
+    toast(`فشل الدخول: ${code}`);
   }
 }
 
@@ -714,7 +721,44 @@ function render(){
   root.querySelector('#back-x')?.addEventListener('click', ()=>go('home'));
 }
 
-document.getElementById('go-home').onclick = ()=>go('home');
+let logoTaps = 0, logoTimer = null;
+document.getElementById('go-home').onclick = ()=>{
+  logoTaps++;
+  clearTimeout(logoTimer);
+  if(logoTaps >= 5){
+    logoTaps = 0;
+    const modal = document.getElementById('modal');
+    document.getElementById('modal-body').innerHTML = `
+      <div class="between" style="margin-bottom:12px">
+        <strong>دخول لوحة الأدمن 🛡️</strong>
+        <button class="x-btn" id="close-m" aria-label="إغلاق">×</button>
+      </div>
+      <input class="input" id="admin-pass" type="password" placeholder="أدخل الكود السري..." style="margin-bottom:12px;text-align:center" />
+      <button class="btn btn-primary" id="admin-submit" style="width:100%">فتح القائمة</button>
+    `;
+    modal.classList.add('open');
+    document.getElementById('close-m').onclick = ()=>modal.classList.remove('open');
+    const passIn = document.getElementById('admin-pass');
+    passIn.focus();
+    const checkAdmin = ()=>{
+      if(passIn.value.trim() === ADMIN_CODE){
+        adminUnlocked = true;
+        sessionStorage.setItem('itqan_admin', '1');
+        modal.classList.remove('open');
+        toast('تم فتح لوحة الأدمن');
+        go('admin');
+      } else {
+        toast('الكود غير صحيح');
+        passIn.value = '';
+      }
+    };
+    document.getElementById('admin-submit').onclick = checkAdmin;
+    passIn.addEventListener('keydown', e=>{ if(e.key==='Enter') checkAdmin(); });
+    return;
+  }
+  logoTimer = setTimeout(()=>{ logoTaps = 0; go('home'); }, 450);
+};
+
 document.getElementById('theme-btn').onclick = ()=>{ state.theme = state.theme==='dark'?'light':'dark'; save(); syncChrome(); };
 document.getElementById('accent-btn').onclick = ()=>{ state.accent = state.accent==='en-GB'?'en-US':'en-GB'; save(); syncChrome(); toast(state.accent); };
 document.getElementById('google-btn').onclick = async ()=>{
