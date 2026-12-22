@@ -1,468 +1,551 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="light">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Anoss English PRO | تعلم الإنجليزية</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: #121214;
-      color: #f4f4f5;
-    }
-    .perspective { perspective: 1000px; }
-    .preserve-3d { transform-style: preserve-3d; transition: transform 0.6s; }
-    .rotate-y-180 { transform: rotateY(180deg); }
-    .backface-hidden { backface-visibility: hidden; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>إتقان | تعلم الإنجليزية (A1 - B1)</title>
+<style>
+  :root {
+    --font-ar: 'Cairo', 'Tajawal', system-ui, sans-serif;
+    --font-en: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    --bg: #F6F7F4; --surface: #FFFFFF; --surface-2: #EEF2EC;
+    --border: #DFE5DC; --text: #182320; --muted: #647570;
+    --primary: #0D7C66; --primary-soft: #E4F3EF; --primary-text: #FFFFFF;
+    --ok: #0F766E; --ok-bg: #CCFBF1;
+    --bad: #B91C1C; --bad-bg: #FEE2E2;
+    --warn-bg: #FEF3C7; --warn-border: #F59E0B;
+    --sidebar-w: 224px;
+  }
+  [data-theme="dark"] {
+    --bg: #0F1513; --surface: #18221F; --surface-2: #131B18;
+    --border: #293833; --text: #ECF2EF; --muted: #8FA19B;
+    --primary: #1BA68A; --primary-soft: rgba(27,166,138,0.16); --primary-text: #06201A;
+    --ok: #34D399; --ok-bg: rgba(16,185,129,0.16);
+    --bad: #F87171; --bad-bg: rgba(239,68,68,0.16);
+    --warn-bg: rgba(245,158,11,0.15); --warn-border: rgba(245,158,11,0.45);
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:var(--font-ar);background:var(--bg);color:var(--text);line-height:1.6}
+  button,input{font-family:inherit;color:inherit}
+  button{cursor:pointer;border:none;background:none}
+  .en{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
+
+  .layout{display:flex;min-height:100vh}
+  .sidebar{width:var(--sidebar-w);position:fixed;inset:0 0 0 auto;background:var(--surface);border-left:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;gap:6px;z-index:30}
+  .brand{font-size:1.3rem;font-weight:800;padding:4px 10px 14px;border-bottom:1px solid var(--border);margin-bottom:6px;color:var(--primary)}
+  .nav-btn{width:100%;text-align:right;padding:10px 12px;border-radius:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
+  .nav-btn.active{background:var(--primary-soft);color:var(--primary)}
+  .badge-count{background:var(--bad);color:#fff;font-size:0.72rem;padding:1px 7px;border-radius:999px}
+
+  .main{flex:1;margin-right:var(--sidebar-w);min-width:0}
+  .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+  .pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .pill{background:var(--surface);border:1px solid var(--border);padding:5px 11px;border-radius:999px;font-size:0.84rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+  .avatar{width:20px;height:20px;border-radius:50%;object-fit:cover}
+  .tool-btn{background:var(--surface);border:1px solid var(--border);padding:6px 10px;border-radius:10px;font-size:0.8rem;font-weight:800}
+
+  .container{max-width:920px;margin:0 auto;padding:20px 18px 44px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+  .btn{padding:9px 15px;border-radius:11px;font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;gap:6px}
+  .btn:disabled{opacity:0.45;cursor:not-allowed}
+  .btn-primary{background:var(--primary);color:var(--primary-text)}
+  .btn-ghost{background:var(--surface-2);color:var(--text)}
+  .btn-danger{background:var(--bad-bg);color:var(--bad)}
+  .btn-sm{padding:6px 11px;font-size:0.8rem}
+
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+  .lvl-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:14px;text-align:right}
+  .lvl-card.active{border-color:var(--primary);background:var(--primary-soft)}
+  .bar{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:8px}
+  .bar > i{display:block;height:100%;background:var(--primary)}
+
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stage{border:1px solid var(--border);border-radius:12px;padding:10px;text-align:right;background:var(--surface)}
+  .stage.done{border-color:var(--primary);background:var(--primary-soft)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .chips,.pool{display:flex;flex-wrap:wrap;gap:7px;direction:ltr;margin:12px 0}
+  .chips{min-height:52px;padding:10px;border:1.5px dashed var(--border);border-radius:12px;background:var(--surface-2)}
+  .chip{background:var(--surface);border:1px solid var(--border);padding:7px 12px;border-radius:10px;font-family:var(--font-en);font-weight:700}
+  .chip:disabled{opacity:0.35}
+
+  .opt{width:100%;text-align:right;padding:11px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;font-weight:700;background:var(--surface)}
+  .opt.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+  .opt.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+
+  .input{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);font-size:1rem;font-weight:700}
+  .notice{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:12px;padding:11px 14px;margin-top:10px;font-size:0.9rem}
+
+  .leader{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:8px}
+  .leader.me{outline:1.5px solid var(--primary);background:var(--primary-soft)}
+
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+  .modal.open{display:flex}
+  .modal-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;max-width:540px;width:100%;padding:20px}
+
+  .bottom-nav{display:none;position:fixed;inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--border);grid-template-columns:repeat(5,1fr);z-index:40}
+  .bottom-nav button{padding:9px 4px;font-size:0.74rem;font-weight:700;color:var(--muted)}
+  .bottom-nav button.active{color:var(--primary)}
+
+  .toast{position:fixed;top:68px;left:16px;background:var(--primary);color:var(--primary-text);padding:9px 14px;border-radius:10px;font-weight:700;font-size:0.85rem;z-index:90}
+
+  @media (max-width:860px){
+    .sidebar{display:none}
+    .main{margin-right:0;padding-bottom:64px}
+    .bottom-nav{display:grid}
+    .levels,.stages{grid-template-columns:1fr}
+  }
+</style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-  <!-- الهيدر -->
-  <header class="bg-[#1a1a1e] border-b border-zinc-800 px-4 py-3 sticky top-0 z-50">
-    <div class="max-w-4xl mx-auto flex items-center justify-between">
-      <div class="flex items-center gap-2">
-        <div class="w-9 h-9 rounded-lg bg-indigo-600 flex items-center justify-center font-extrabold text-lg">A</div>
-        <div>
-          <h1 class="font-bold text-base leading-tight">Anoss English</h1>
-          <span id="dbStatus" class="text-[11px] text-emerald-400">● متصل بـ Firebase</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-3">
-        <div class="bg-zinc-800 px-3 py-1 rounded-full text-sm font-semibold flex items-center gap-1.5">
-          🔥 <span id="userStreak">1</span> ستريك
-        </div>
-        <div class="bg-zinc-800 px-3 py-1 rounded-full text-sm font-semibold">
-          ⭐ <span id="userScore">0</span> نقطة
-        </div>
-        <button onclick="openNameModal()" class="bg-zinc-800 hover:bg-zinc-700 px-3 py-1 rounded-full text-sm" id="playerNameBtn">
-          👤 ضيف
-        </button>
-      </div>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand">إتقان <span class="en" style="font-size:0.75rem;color:var(--muted)">A1–B1</span></div>
+    <button class="nav-btn active" data-tab="path">المسار</button>
+    <button class="nav-btn" data-tab="vocab">المفردات</button>
+    <button class="nav-btn" data-tab="practice">التدريب</button>
+    <button class="nav-btn" data-tab="review">المراجعة <span class="badge-count" id="srs-badge" hidden>0</span></button>
+    <button class="nav-btn" data-tab="leaders">المتصدرون</button>
+    <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border)">
+      <button class="btn btn-danger btn-sm" style="width:100%" id="reset-btn">تصفير التقدم</button>
     </div>
-  </header>
+  </aside>
 
-  <!-- المحتوى الرئيسي -->
-  <main class="flex-1 max-w-4xl w-full mx-auto p-4">
-
-    <!-- التبويبات -->
-    <nav class="grid grid-cols-4 gap-2 mb-6 bg-[#1a1a1e] p-1.5 rounded-xl border border-zinc-800">
-      <button onclick="switchTab('cards')" id="tab-cards" class="tab-btn py-2 rounded-lg text-sm font-bold bg-indigo-600 text-white">البطاقات</button>
-      <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn py-2 rounded-lg text-sm font-bold text-zinc-400 hover:text-white">الاختبار</button>
-      <button onclick="switchTab('daily')" id="tab-daily" class="tab-btn py-2 rounded-lg text-sm font-bold text-zinc-400 hover:text-white">التحدي اليومي</button>
-      <button onclick="switchTab('leaderboard')" id="tab-leaderboard" class="tab-btn py-2 rounded-lg text-sm font-bold text-zinc-400 hover:text-white">المتصدرين</button>
-    </nav>
-
-    <!-- قسم البطاقات -->
-    <section id="section-cards" class="space-y-6">
-      <!-- شريط التصنيفات المفضلة -->
-      <div class="flex justify-between items-center bg-[#1a1a1e] p-2 rounded-xl border border-zinc-800 text-xs">
-        <div class="flex gap-1 overflow-x-auto">
-          <button onclick="filterCategory('all')" id="cat-all" class="cat-btn bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-bold">الكل</button>
-          <button onclick="filterCategory('Travel')" class="cat-btn bg-zinc-800 text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg">السفر</button>
-          <button onclick="filterCategory('Daily')" class="cat-btn bg-zinc-800 text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg">الحياة اليومية</button>
-        </div>
-        <button onclick="toggleFavorite()" id="favBtn" class="bg-zinc-800 hover:bg-zinc-700 px-3 py-1.5 rounded-lg text-zinc-400 hover:text-amber-400">
-          ★ المفضلة
-        </button>
+  <div class="main">
+    <header class="topbar">
+      <div class="pills">
+        <span class="pill">🔥 <b id="ui-streak">0</b></span>
+        <span class="pill">⚡ <b id="ui-xp">0</b> XP</span>
+        <span class="pill" id="ui-user-pill">
+          <img class="avatar" id="ui-avatar" alt="" hidden />
+          <span id="ui-name">ضيف</span>
+        </span>
       </div>
-
-      <div class="text-center text-sm text-zinc-400">اضغط على البطاقة لقلبها ورؤية الترجمة</div>
-      <div class="perspective max-w-md mx-auto cursor-pointer" onclick="flipCard()">
-        <div id="flashcard" class="preserve-3d relative w-full h-64">
-          <!-- الوجه الأمامي -->
-          <div class="backface-hidden absolute inset-0 bg-[#1e1e24] border border-zinc-700 rounded-2xl flex flex-col items-center justify-center p-6 shadow-xl">
-            <span class="text-xs text-indigo-400 mb-2 font-semibold uppercase tracking-wider" id="cardCat">English</span>
-            <h2 id="cardWord" class="text-4xl font-extrabold text-white mb-4">Achieve</h2>
-            <button onclick="event.stopPropagation(); speakWord()" class="bg-zinc-800 hover:bg-zinc-700 px-4 py-1.5 rounded-full text-sm flex items-center gap-1">
-              🔊 نطق الكلمة
-            </button>
-          </div>
-          <!-- الوجه الخلفي -->
-          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-indigo-950 border border-indigo-700 rounded-2xl flex flex-col items-center justify-center p-6 shadow-xl text-center">
-            <span class="text-xs text-indigo-300 mb-2 font-semibold">المعنى بالعربي</span>
-            <h2 id="cardMeaning" class="text-3xl font-bold text-white mb-3">يُحقّق / يُنجِز</h2>
-            <p id="cardExample" class="text-sm text-indigo-200 dir-ltr">You can achieve your goals.</p>
-          </div>
-        </div>
+      <div class="row">
+        <button class="btn btn-primary btn-sm" id="google-btn">دخول بـ Google</button>
+        <button class="tool-btn" id="accent-btn">US</button>
+        <button class="tool-btn" id="theme-btn">🌙</button>
       </div>
-
-      <div class="flex justify-center gap-4">
-        <button onclick="prevCard()" class="bg-zinc-800 hover:bg-zinc-700 px-6 py-2.5 rounded-xl font-bold">السابق</button>
-        <span id="cardCounter" class="flex items-center text-sm text-zinc-400 font-semibold">1 / 6</span>
-        <button onclick="nextCard()" class="bg-indigo-600 hover:bg-indigo-500 px-6 py-2.5 rounded-xl font-bold">التالي</button>
-      </div>
-    </section>
-
-    <!-- قسم الاختبار -->
-    <section id="section-quiz" class="hidden max-w-md mx-auto">
-      <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-6 shadow-xl">
-        <div class="flex justify-between items-center mb-4">
-          <span class="text-xs bg-indigo-600/20 text-indigo-400 px-2.5 py-1 rounded-full font-bold">سؤال سريع (+10 نقاط)</span>
-          <span id="quizTimer" class="bg-rose-950 text-rose-300 px-3 py-0.5 rounded-full text-xs font-bold font-mono">15s</span>
-          <span id="quizFeedback" class="text-sm font-bold"></span>
-        </div>
-        <h3 class="text-zinc-400 text-sm mb-1">ما معنى الكلمة التالية؟</h3>
-        <h2 id="quizWord" class="text-3xl font-extrabold text-white mb-6 text-center py-4 bg-zinc-900/50 rounded-xl">Resilient</h2>
-        <div id="quizOptions" class="grid grid-cols-1 gap-3"></div>
-      </div>
-    </section>
-
-    <!-- قسم التحدي اليومي -->
-    <section id="section-daily" class="hidden max-w-md mx-auto">
-      <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-6 shadow-xl text-center">
-        <div class="text-4xl mb-2">🔥</div>
-        <h2 class="text-2xl font-bold mb-2">التحدي اليومي</h2>
-        <p class="text-sm text-zinc-400 mb-6">اكتب معنى الكلمة الإنجليزية التالية لتحصل على +25 نقطة فورية!</p>
-        <div class="bg-zinc-900 py-4 rounded-xl mb-4">
-          <span id="dailyWord" class="text-3xl font-extrabold text-indigo-400">Success</span>
-        </div>
-        <input type="text" id="dailyInput" placeholder="اكتب المعنى بالعربي هنا..." class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-3 text-center mb-4 focus:outline-none focus:border-indigo-500">
-        <button onclick="checkDaily()" id="dailyBtn" class="w-full bg-indigo-600 hover:bg-indigo-500 py-3 rounded-xl font-bold">تحقق من الإجابة</button>
-        <p id="dailyMsg" class="mt-3 text-sm font-bold"></p>
-      </div>
-    </section>
-
-    <!-- قسم المتصدرين -->
-    <section id="section-leaderboard" class="hidden max-w-md mx-auto">
-      <div class="bg-[#1e1e24] border border-zinc-800 rounded-2xl p-6 shadow-xl">
-        <div class="flex justify-between items-center mb-4">
-          <h2 class="text-xl font-bold">🏆 قائمة المتصدرين</h2>
-          <button onclick="loadLeaderboard()" class="text-xs bg-zinc-800 hover:bg-zinc-700 px-3 py-1 rounded-lg">تحديث</button>
-        </div>
-        <div id="leaderboardList" class="space-y-2">
-          <p class="text-center text-zinc-500 py-6 text-sm">جاري تحميل القائمة من Firebase...</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- نافذة تسجيل الدخول وتغيير الاسم -->
-  <div id="nameModal" class="hidden fixed inset-0 bg-black/70 flex items-center justify-center p-4 z-50">
-    <div class="bg-[#1e1e24] border border-zinc-700 rounded-2xl p-6 w-full max-w-sm">
-      <h3 class="text-lg font-bold mb-1">تسجيل الدخول / الاسم</h3>
-      <p class="text-xs text-zinc-400 mb-4">اربط حسابك لتسجيل الستريك والنقاط بشكل دائم</p>
-      
-      <button onclick="loginWithGoogle()" class="w-full bg-white text-zinc-900 font-bold py-2.5 rounded-xl mb-4 hover:bg-zinc-200 transition">
-        G تسجيل الدخول بحساب Google
-      </button>
-
-      <div class="text-center text-zinc-500 text-xs mb-4">أو استخدم اسماً في لوحة المتصدرين</div>
-
-      <input type="text" id="nameInput" placeholder="مثال: ANOSS" class="w-full bg-zinc-900 border border-zinc-700 rounded-xl px-4 py-2.5 mb-4 focus:outline-none focus:border-indigo-500">
-      <div class="flex gap-2">
-        <button onclick="savePlayerName()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 py-2 rounded-xl font-bold">حفظ</button>
-        <button onclick="closeNameModal()" class="flex-1 bg-zinc-800 hover:bg-zinc-700 py-2 rounded-xl font-bold">إلغاء</button>
-      </div>
-    </div>
+    </header>
+    <main class="container" id="app"></main>
   </div>
+</div>
 
-  <!-- Firebase SDK -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, doc, setDoc, getDocs, collection, query, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-    import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+<nav class="bottom-nav">
+  <button class="active" data-tab="path">المسار</button>
+  <button data-tab="vocab">المفردات</button>
+  <button data-tab="practice">التدريب</button>
+  <button data-tab="review">المراجعة</button>
+  <button data-tab="leaders">المتصدرون</button>
+</nav>
 
-    const firebaseConfig = {
-      apiKey: "AIzaSyBjQ8H3EV7RuRIwSNI1jvyotDPEeLWLfw8",
-      authDomain: "anossenglish.firebaseapp.com",
-      projectId: "anossenglish",
-      storageBucket: "anossenglish.firebasestorage.app",
-      messagingSenderId: "91727245888",
-      appId: "1:91727245888:web:63aba82d1c9cb79ce7e5a5",
-      measurementId: "G-27FJPL58J7"
-    };
+<div class="modal" id="modal">
+  <div class="modal-box" id="modal-body"></div>
+</div>
 
-    let db = null;
-    let auth = null;
-    try {
-      const app = initializeApp(firebaseConfig);
-      db = getFirestore(app);
-      auth = getAuth(app);
-      document.getElementById("dbStatus").textContent = "● متصل بـ Firebase";
-    } catch (e) {
-      document.getElementById("dbStatus").textContent = "● وضع محلي";
-      document.getElementById("dbStatus").className = "text-[11px] text-amber-400";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBjQ8H3EV7RuRIwSNI1jvyotDPEeLWLfw8",
+  authDomain: "anossenglish.firebaseapp.com",
+  projectId: "anossenglish",
+  storageBucket: "anossenglish.firebasestorage.app",
+  messagingSenderId: "91727245888",
+  appId: "1:91727245888:web:63aba82d1c9cb79ce7e5a5",
+  measurementId: "G-27FJPL58J7"
+};
+
+let auth = null, db = null;
+const provider = new GoogleAuthProvider();
+try {
+  const app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+} catch {}
+
+const KEY = 'itqan_google_v1';
+const LEVELS = [
+  { id: 'A1', label: 'مبتدئ A1' },
+  { id: 'A2', label: 'أساسي A2' },
+  { id: 'B1', label: 'متوسط B1' },
+];
+
+const UNITS = [
+  { id:'a1_1', lvl:'A1', title:'التحيات و Verb to Be', rule:'am مع I، is للمفرد، are للجمع و you.', ex:'She is from Iraq.' },
+  { id:'a1_2', lvl:'A1', title:'المضارع البسيط', rule:'نضيف s للفعل مع he/she/it في العادات.', ex:'He wakes up at six.' },
+  { id:'a1_3', lvl:'A1', title:'There is / There are', rule:'There is للمفرد، There are للجمع.', ex:'There are two books here.' },
+  { id:'a1_4', lvl:'A1', title:'حروف الجر in / on / at', rule:'at للساعة، on لليوم، in للشهر والفترات.', ex:'We meet on Monday at five.' },
+  { id:'a1_5', lvl:'A1', title:'Much / Many', rule:'many للمعدود الجمع، much لغير المعدود.', ex:'How much water do you need?' },
+  { id:'a2_1', lvl:'A2', title:'الماضي البسيط', rule:'في النفي والسؤال نستخدم did + مصدر.', ex:"I didn't go out yesterday." },
+  { id:'a2_2', lvl:'A2', title:'المستقبل going to / will', rule:'going to للخطط، will للقرارات السريعة.', ex:'I am going to travel soon.' },
+  { id:'a2_3', lvl:'A2', title:'المقارنة والتفضيل', rule:'صفة قصيرة + er/est، طويلة more/most.', ex:'This phone is faster than mine.' },
+  { id:'a2_4', lvl:'A2', title:'الماضي المستمر', rule:'was/were + V-ing لحدث مستمر بالماضي.', ex:'I was studying when you called.' },
+  { id:'a2_5', lvl:'A2', title:'Should / Must', rule:'should للنصيحة، must للإلزام.', ex:'You should sleep early.' },
+  { id:'b1_1', lvl:'B1', title:'المضارع التام', rule:'have/has + V3 لخبرة أو أثر حالي.', ex:'Have you ever visited Erbil?' },
+  { id:'b1_2', lvl:'B1', title:'الجمل الشرطية', rule:'If + past, would + verb لافتراض غير واقع.', ex:'If I had time, I would practice.' },
+  { id:'b1_3', lvl:'B1', title:'الروابط والأفعال المركبة', rule:'although للتناقض، give up يستسلم.', ex:'Although it rained, we walked.' },
+  { id:'b1_4', lvl:'B1', title:'Gerunds بعد حروف الجر', rule:'بعد حرف الجر يأتي V-ing.', ex:'I look forward to meeting you.' },
+];
+
+const VOCAB = [
+  { word:'receipt', ar:'إيصال دفع', ex:'Keep the receipt, please.' },
+  { word:'deadline', ar:'موعد نهائي', ex:'Submit before the deadline.' },
+  { word:'although', ar:'على الرغم من', ex:'Although it was cold, we went.' },
+  { word:'look forward to', ar:'يتطلع إلى', ex:'I look forward to seeing you.' },
+  { word:'advice', ar:'نصيحة', ex:'Thanks for your advice.' },
+  { word:'reliable', ar:'موثوق', ex:'This is a reliable app.' },
+];
+
+const SENTENCES = [
+  { ar:'أتطلع للقائك قريباً.', words:['I','look','forward','to','meeting','you'], key:'look forward to' },
+  { ar:'لم أخرج بالأمس.', words:["I","didn't",'go','out','yesterday'], key:"didn't go" },
+];
+
+const DICT = [
+  { word:'receipt', ar:'إيصال دفع' },
+  { word:'deadline', ar:'موعد نهائي' },
+  { word:'although', ar:'على الرغم من' },
+];
+
+const STORY = {
+  title:'A Quick Trip',
+  text:'Ali took an early bus to visit his friend. Although it rained, they had a great day.',
+  q:'Why did Ali take the bus?',
+  opts:['To visit his friend','To buy a car','To sleep'],
+  ans:0
+};
+
+function load(){
+  const base = {
+    tab: 'path', lvl: 'A1', mode: 'order',
+    xp: 0, streak: 0, accent: 'en-US', theme: 'light',
+    done: {}, srs: [], leaders: [], storyAnswered: null
+  };
+  try { return { ...base, ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; }
+  catch { return base; }
+}
+
+const state = load();
+let currentUser = null;
+let sIdx = 0, placed = [], checkMsg = '', dIdx = 0, dMsg = '';
+let pool = makePool(sIdx);
+
+function makePool(i){
+  return SENTENCES[i].words.map((w,idx)=>({w,idx})).sort(()=>Math.random()-0.5);
+}
+function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
+function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function toast(msg){
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  document.body.appendChild(el); setTimeout(()=>el.remove(), 2400);
+}
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = state.accent;
+  speechSynthesis.speak(u);
+}
+
+async function signInGoogle(){
+  if(!auth) return toast('تعذر تهيئة Firebase Auth');
+  try {
+    await signInWithPopup(auth, provider);
+    toast('تم تسجيل الدخول بحساب Google');
+  } catch (err) {
+    if(err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment'){
+      await signInWithRedirect(auth, provider);
+    } else {
+      toast('تأكد من تفعيل Google في Firebase Auth');
     }
+  }
+}
 
-    // نظام الستريك (Streak)
-    function updateStreak() {
-      const lastLogin = localStorage.getItem("anoss_last_login");
-      const today = new Date().toDateString();
-      let streak = parseInt(localStorage.getItem("anoss_streak") || "1");
+async function pushScore(forceZero=false){
+  if(!db || !currentUser) return;
+  const completed = Object.values(state.done).filter(Boolean).length;
+  const payload = {
+    name: currentUser.displayName || currentUser.email?.split('@')[0] || 'متعلم',
+    photoURL: currentUser.photoURL || '',
+    score: forceZero ? 0 : state.xp,
+    completedStages: forceZero ? 0 : completed,
+    streak: forceZero ? 0 : state.streak,
+    done: forceZero ? {} : state.done,
+    srs: forceZero ? [] : state.srs,
+    updatedAt: new Date().toISOString()
+  };
+  try {
+    await setDoc(doc(db, 'leaderboard', currentUser.uid), payload, { merge: true });
+  } catch {}
+}
 
-      if (lastLogin !== today) {
-        if (lastLogin) {
-          const yesterday = new Date();
-          yesterday.setDate(yesterday.getDate() - 1);
-          if (lastLogin === yesterday.toDateString()) {
-            streak++;
-          } else {
-            streak = 1;
-          }
-        }
-        localStorage.setItem("anoss_last_login", today);
-        localStorage.setItem("anoss_streak", streak);
-      }
-      document.getElementById("userStreak").textContent = streak;
-    }
+async function pullCloudProgress(uid){
+  if(!db || !uid) return;
+  try {
+    const snap = await getDoc(doc(db, 'leaderboard', uid));
+    if(!snap.exists()) return pushScore(false);
+    const data = snap.data();
+    state.xp = Math.max(state.xp, Number(data.score || 0));
+    state.streak = Math.max(state.streak, Number(data.streak || 0));
+    state.done = { ...(data.done || {}), ...state.done };
+    state.srs = Array.from(new Set([...(data.srs || []), ...state.srs]));
+    save();
+    await pushScore(false);
+  } catch {}
+}
 
-    // توسيع قائمة الكلمات بمستويات السفر والحياة اليومية
-    const fullVocab = [
-      { word: "Achieve", meaning: "يحقق", example: "You can achieve your goals.", cat: "Daily" },
-      { word: "Resilient", meaning: "مرن / صامد", example: "He is resilient in hard times.", cat: "Daily" },
-      { word: "Focus", meaning: "تركيز", example: "Keep your focus on the task.", cat: "Daily" },
-      { word: "Improve", meaning: "يتحسن / يطور", example: "Practice helps you improve.", cat: "Daily" },
-      { word: "Confidence", meaning: "ثقة بالنفس", example: "Speak with confidence.", cat: "Daily" },
-      { word: "Journey", meaning: "رحلة", example: "Learning is a long journey.", cat: "Daily" },
-      { word: "Airport", meaning: "مطار", example: "We arrived at the airport early.", cat: "Travel" },
-      { word: "Passport", meaning: "جواز سفر", example: "Don't forget to pack your passport.", cat: "Travel" },
-      { word: "Reservation", meaning: "حجز", example: "I have a hotel reservation.", cat: "Travel" },
-      { word: "Destination", meaning: "وجهة سفر", example: "What is your final destination?", cat: "Travel" },
-      { word: "Direction", meaning: "اتجاه", example: "Could you give me directions?", cat: "Travel" },
-      { word: "Luggage", meaning: "أمتعة / حقائب", example: "Please check your luggage.", cat: "Travel" }
-    ];
+async function loadLeaders(showToast=false){
+  if(!db) return;
+  try {
+    const snap = await getDocs(query(collection(db, 'leaderboard'), orderBy('score', 'desc'), limit(20)));
+    state.leaders = snap.docs.map(d=>({ id: d.id, ...d.data() }));
+    save();
+    if(state.tab === 'leaders') render();
+    if(showToast) toast('تم تحديث القائمة');
+  } catch {
+    if(showToast) toast('تعذر التحديث الآن');
+  }
+}
 
-    let currentVocab = [...fullVocab];
-    let favorites = new Set(JSON.parse(localStorage.getItem("anoss_favs") || "[]"));
+function addXP(n){
+  state.xp += n;
+  if(!state.streak) state.streak = 1;
+  save(); syncChrome(); pushScore(false);
+}
 
-    let playerName = localStorage.getItem("anoss_name") || "ضيف";
-    let userScore = parseInt(localStorage.getItem("anoss_score") || "0");
-    let currentCard = 0;
+function addSRS(word){
+  if(!state.srs.includes(word)){ state.srs.push(word); save(); syncChrome(); toast('أُضيفت للمراجعة'); }
+}
 
-    let quizTimer = null;
-    let secondsLeft = 15;
+function syncChrome(){
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+  document.getElementById('accent-btn').textContent = state.accent === 'en-GB' ? 'UK' : 'US';
+  document.getElementById('ui-xp').textContent = state.xp;
+  document.getElementById('ui-streak').textContent = state.streak;
 
-    document.getElementById("playerNameBtn").textContent = "👤 " + playerName;
-    document.getElementById("userScore").textContent = userScore;
-    updateStreak();
+  const gBtn = document.getElementById('google-btn');
+  const avatar = document.getElementById('ui-avatar');
+  const nameEl = document.getElementById('ui-name');
+  if(currentUser){
+    nameEl.textContent = currentUser.displayName || currentUser.email || 'حساب Google';
+    gBtn.textContent = 'خروج';
+    if(currentUser.photoURL){ avatar.src = currentUser.photoURL; avatar.hidden = false; }
+    else { avatar.hidden = true; }
+  } else {
+    nameEl.textContent = 'ضيف';
+    gBtn.textContent = 'دخول بـ Google';
+    avatar.hidden = true;
+  }
 
-    // المصادقة بـ Google
-    window.loginWithGoogle = async function() {
-      if (!auth) return;
-      try {
-        const provider = new GoogleAuthProvider();
-        const result = await signInWithPopup(auth, provider);
-        const name = result.user.displayName || "عضو جوجل";
-        playerName = name;
-        localStorage.setItem("anoss_name", name);
-        document.getElementById("playerNameBtn").textContent = "👤 " + name;
-        syncScore();
-        closeNameModal();
-      } catch (err) {
-        console.error("Login failed:", err);
-      }
+  const badge = document.getElementById('srs-badge');
+  badge.hidden = !state.srs.length; badge.textContent = state.srs.length;
+  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab === state.tab));
+}
+
+function openRule(unitId){
+  const u = UNITS.find(x=>x.id===unitId);
+  if(!u) return;
+  if(!state.done[u.id+'_r']){ state.done[u.id+'_r']=true; addXP(10); }
+  const modal = document.getElementById('modal');
+  document.getElementById('modal-body').innerHTML = `
+    <div class="between" style="margin-bottom:10px"><strong>${u.title}</strong><button class="btn btn-ghost btn-sm" id="close-m">إغلاق</button></div>
+    <p style="color:var(--muted);margin-bottom:12px">${u.rule}</p>
+    <div class="card" style="background:var(--surface-2);margin:0">
+      <div class="between"><span class="en" style="font-weight:800">${u.ex}</span><button class="btn btn-ghost btn-sm" id="say-ex">🔊</button></div>
+    </div>`;
+  modal.classList.add('open');
+  document.getElementById('close-m').onclick = ()=>modal.classList.remove('open');
+  document.getElementById('say-ex').onclick = ()=>speak(u.ex);
+  render();
+}
+
+function render(){
+  syncChrome();
+  const app = document.getElementById('app');
+
+  if(state.tab === 'path'){
+    const units = UNITS.filter(u=>u.lvl===state.lvl);
+    app.innerHTML = `
+      <div class="levels">${LEVELS.map(l=>{
+        const list = UNITS.filter(u=>u.lvl===l.id);
+        const done = list.reduce((a,u)=>a+['r','v','p'].filter(s=>state.done[u.id+'_'+s]).length,0);
+        const pct = Math.round(done/(list.length*3)*100);
+        return `<button class="lvl-card ${state.lvl===l.id?'active':''}" data-lvl="${l.id}">
+          <div class="between"><b>${l.label}</b><span>${pct}%</span></div>
+          <div class="bar"><i style="width:${pct}%"></i></div>
+        </button>`;
+      }).join('')}</div>
+      ${units.map((u,i)=>`
+        <div class="card">
+          <div class="between"><b>${i+1}. ${u.title}</b><span class="en" style="color:var(--primary);font-weight:800">${u.lvl}</span></div>
+          <div class="stages">
+            <button class="stage ${state.done[u.id+'_r']?'done':''}" data-rule="${u.id}">القاعدة ${state.done[u.id+'_r']?'✓':''}</button>
+            <button class="stage ${state.done[u.id+'_v']?'done':''}" data-go="vocab" data-u="${u.id}">المفردات ${state.done[u.id+'_v']?'✓':''}</button>
+            <button class="stage ${state.done[u.id+'_p']?'done':''}" data-go="practice" data-u="${u.id}">التدريب ${state.done[u.id+'_p']?'✓':''}</button>
+          </div>
+        </div>`).join('')}`;
+    app.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{state.lvl=b.dataset.lvl;save();render()});
+    app.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>openRule(b.dataset.rule));
+    app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
+      const k = b.dataset.u + (b.dataset.go==='vocab'?'_v':'_p');
+      if(!state.done[k]){ state.done[k]=true; addXP(10); }
+      state.tab = b.dataset.go; save(); render();
+    });
+  }
+
+  else if(state.tab === 'vocab'){
+    app.innerHTML = `<div class="grid">${VOCAB.map(v=>`
+      <div class="card">
+        <div class="between"><b class="en" style="font-size:1.15rem">${v.word}</b><button class="btn btn-ghost btn-sm" data-say="${v.word}">🔊</button></div>
+        <div style="color:var(--primary);font-weight:700">${v.ar}</div>
+        <div class="en" style="font-size:0.88rem;color:var(--muted);margin:6px 0">${v.ex}</div>
+        <button class="btn btn-ghost btn-sm" data-srs="${v.word}">+ مراجعة</button>
+      </div>`).join('')}</div>`;
+    app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    app.querySelectorAll('[data-srs]').forEach(b=>b.onclick=()=>addSRS(b.dataset.srs));
+  }
+
+  else if(state.tab === 'practice'){
+    const s = SENTENCES[sIdx];
+    const d = DICT[dIdx];
+    app.innerHTML = `
+      <div class="row" style="margin-bottom:12px">
+        <button class="btn ${state.mode==='order'?'btn-primary':'btn-ghost'}" data-mode="order">ترتيب جملة</button>
+        <button class="btn ${state.mode==='dict'?'btn-primary':'btn-ghost'}" data-mode="dict">إملاء</button>
+        <button class="btn ${state.mode==='story'?'btn-primary':'btn-ghost'}" data-mode="story">قراءة</button>
+      </div>
+      ${state.mode==='order' ? `
+        <div class="card">
+          <div class="between"><b>${s.ar}</b><button class="btn btn-ghost btn-sm" data-say="${s.words.join(' ')}">🔊</button></div>
+          <div class="chips">${placed.map((pi,pos)=>`<button class="chip" data-rm="${pos}">${pool[pi].w}</button>`).join('')}</div>
+          <div class="pool">${pool.map((item,pi)=>`<button class="chip" data-add="${pi}" ${placed.includes(pi)?'disabled':''}>${item.w}</button>`).join('')}</div>
+          <div class="row">
+            <button class="btn btn-primary" id="chk-order" ${placed.length<s.words.length?'disabled':''}>تحقق</button>
+            <button class="btn btn-ghost" id="next-order">التالي</button>
+          </div>
+          ${checkMsg ? `<div class="notice">${checkMsg}</div>` : ''}
+        </div>` : state.mode==='dict' ? `
+        <div class="card">
+          <div class="between"><b>اكتب الكلمة: ${d.ar}</b><button class="btn btn-ghost btn-sm" data-say="${d.word}">🔊</button></div>
+          <input class="input" id="dict-in" style="margin:12px 0" placeholder="Type here..." />
+          <div class="row">
+            <button class="btn btn-primary" id="chk-dict">تحقق</button>
+            <button class="btn btn-ghost" id="next-dict">التالي</button>
+          </div>
+          ${dMsg ? `<div class="notice">${dMsg}</div>` : ''}
+        </div>` : `
+        <div class="card">
+          <div class="between"><b class="en">${STORY.title}</b><button class="btn btn-ghost btn-sm" data-say="${STORY.text}">🔊</button></div>
+          <p class="en" style="margin:10px 0">${STORY.text}</p>
+          <b style="display:block;margin-bottom:8px">${STORY.q}</b>
+          ${STORY.opts.map((o,i)=>{
+            const cls = state.storyAnswered===null ? '' : (i===STORY.ans ? 'ok' : (state.storyAnswered===i ? 'bad' : ''));
+            return `<button class="opt ${cls}" data-ans="${i}"><span class="en">${o}</span></button>`;
+          }).join('')}
+        </div>`}
+    `;
+    app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();render()});
+    app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    app.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{placed.push(+b.dataset.add);render()});
+    app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{placed.splice(+b.dataset.rm,1);render()});
+    app.querySelector('#chk-order')?.addEventListener('click',()=>{
+      const got = placed.map(i=>pool[i].w).join(' ');
+      if(got === s.words.join(' ')){ addXP(12); checkMsg = 'ممتاز! +12 XP'; toast('صحيح'); }
+      else { addSRS(s.key); checkMsg = `الصواب: <span class="en">${s.words.join(' ')}</span>`; }
+      render();
+    });
+    app.querySelector('#next-order')?.addEventListener('click',()=>{
+      sIdx = (sIdx+1)%SENTENCES.length; placed=[]; checkMsg=''; pool=makePool(sIdx); render();
+    });
+    const dictIn = app.querySelector('#dict-in');
+    const checkDict = ()=>{
+      const val = (dictIn?.value||'').trim().toLowerCase();
+      if(val === d.word){ addXP(12); dMsg = 'إملاء صحيح! +12 XP'; toast('ممتاز'); }
+      else { addSRS(d.word); dMsg = `الصواب: <span class="en">${d.word}</span>`; }
+      render();
     };
+    app.querySelector('#chk-dict')?.addEventListener('click', checkDict);
+    dictIn?.addEventListener('keydown', e=>{ if(e.key==='Enter') checkDict(); });
+    app.querySelector('#next-dict')?.addEventListener('click',()=>{ dIdx=(dIdx+1)%DICT.length; dMsg=''; render(); });
+    app.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
+      if(state.storyAnswered !== null) return;
+      const i = +b.dataset.ans; state.storyAnswered = i; save();
+      if(i === STORY.ans){ addXP(15); toast('صحيح +15 XP'); } else toast('غير صحيح');
+      render();
+    });
+  }
 
-    // حفظ النقاط
-    async function syncScore() {
-      localStorage.setItem("anoss_score", userScore);
-      document.getElementById("userScore").textContent = userScore;
-      if (db && playerName !== "ضيف") {
-        try {
-          await setDoc(doc(db, "leaderboard", playerName), {
-            name: playerName,
-            score: userScore,
-            updatedAt: new Date().toISOString()
-          });
-        } catch (err) {
-          console.warn("Firebase save error:", err);
-        }
-      }
-    }
+  else if(state.tab === 'review'){
+    app.innerHTML = `<div class="card">
+      <h2 style="margin-bottom:10px">المراجعة</h2>
+      ${state.srs.length ? state.srs.map((w,i)=>`
+        <div class="leader">
+          <b class="en">${esc(w)}</b>
+          <div class="row">
+            <button class="btn btn-ghost btn-sm" data-say="${esc(w)}">🔊</button>
+            <button class="btn btn-primary btn-sm" data-done="${i}">حفظت (+8)</button>
+          </div>
+        </div>`).join('') : '<p style="color:var(--muted)">لا توجد كلمات للمراجعة حالياً.</p>'}
+    </div>`;
+    app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    app.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{ state.srs.splice(+b.dataset.done,1); addXP(8); render(); });
+  }
 
-    // المتصدرين
-    window.loadLeaderboard = async function() {
-      const listEl = document.getElementById("leaderboardList");
-      if (!db) return;
-      try {
-        const q = query(collection(db, "leaderboard"), orderBy("score", "desc"), limit(10));
-        const snap = await getDocs(q);
-        let html = "";
-        let rank = 1;
-        snap.forEach((docSnap) => {
-          const data = docSnap.data();
-          const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : `#${rank}`;
-          html += `
-            <div class="flex items-center justify-between bg-zinc-900/70 px-4 py-3 rounded-xl border border-zinc-800">
-              <div class="flex items-center gap-3">
-                <span class="font-bold w-6 text-center">${medal}</span>
-                <span class="font-bold">${data.name}</span>
-              </div>
-              <span class="text-indigo-400 font-extrabold">${data.score} نقطة</span>
-            </div>`;
-          rank++;
-        });
-        listEl.innerHTML = html;
-      } catch (err) {
-        listEl.innerHTML = `<p class="text-center text-amber-400 py-4 text-xs">تأكد من تفعيل Firestore.</p>`;
-      }
-    };
+  else {
+    const rows = state.leaders.length ? state.leaders : [{ id: currentUser?.uid || 'guest', name: currentUser?.displayName || 'ضيف', score: state.xp }];
+    app.innerHTML = `<div class="card">
+      <div class="between" style="margin-bottom:12px">
+        <h2>أفضل المتفاعلين</h2>
+        <div class="row">
+          ${!currentUser ? '<button class="btn btn-primary btn-sm" id="lead-google">دخول بـ Google</button>' : ''}
+          <button class="btn btn-ghost btn-sm" id="ref-l">تحديث</button>
+        </div>
+      </div>
+      ${rows.map((r,i)=>`
+        <div class="leader ${currentUser && r.id===currentUser.uid?'me':''}">
+          <div class="row">
+            <b>${i===0?'🥇':i===1?'🥈':i===2?'🥉':`#${i+1}`}</b>
+            ${r.photoURL ? `<img class="avatar" src="${esc(r.photoURL)}" alt="" />` : ''}
+            <b>${esc(r.name||'متعلم')}</b>
+          </div>
+          <b>${Number(r.score||0)} XP</b>
+        </div>`).join('')}
+    </div>`;
+    app.querySelector('#lead-google')?.addEventListener('click', signInGoogle);
+    app.querySelector('#ref-l').onclick = ()=>loadLeaders(true);
+  }
+}
 
-    // التنقل بين التبويبات
-    window.switchTab = function(tab) {
-      if (quizTimer) clearInterval(quizTimer);
-      ["cards", "quiz", "daily", "leaderboard"].forEach(t => {
-        document.getElementById("section-" + t).classList.add("hidden");
-        const btn = document.getElementById("tab-" + t);
-        btn.classList.remove("bg-indigo-600", "text-white");
-        btn.classList.add("text-zinc-400");
-      });
-      document.getElementById("section-" + tab).classList.remove("hidden");
-      const activeBtn = document.getElementById("tab-" + tab);
-      activeBtn.classList.add("bg-indigo-600", "text-white");
-      activeBtn.classList.remove("text-zinc-400");
-      if (tab === "quiz") loadQuiz();
-      if (tab === "leaderboard") window.loadLeaderboard();
-    };
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ state.tab=b.dataset.tab; save(); render(); if(state.tab==='leaders') loadLeaders(false); });
+document.getElementById('google-btn').onclick = async ()=>{
+  if(currentUser){ await signOut(auth); toast('تم تسجيل الخروج'); }
+  else { await signInGoogle(); }
+};
+document.getElementById('theme-btn').onclick = ()=>{ state.theme = state.theme==='dark'?'light':'dark'; save(); syncChrome(); };
+document.getElementById('accent-btn').onclick = ()=>{ state.accent = state.accent==='en-GB'?'en-US':'en-GB'; save(); syncChrome(); toast(state.accent); };
+document.getElementById('reset-btn').onclick = async ()=>{
+  state.xp = 0; state.streak = 0; state.done = {}; state.srs = []; state.storyAnswered = null;
+  save(); syncChrome(); await pushScore(true); await loadLeaders(false); render(); toast('تم التصفير');
+};
+document.getElementById('modal').onclick = e=>{ if(e.target.id==='modal') e.currentTarget.classList.remove('open'); };
 
-    // فلتر التصنيفات والمفضلة
-    window.filterCategory = (cat) => {
-      document.querySelectorAll(".cat-btn").forEach(b => {
-        b.className = "cat-btn bg-zinc-800 text-zinc-400 hover:text-white px-3 py-1.5 rounded-lg";
-      });
-      document.getElementById("cat-" + cat).className = "cat-btn bg-indigo-600 text-white px-3 py-1.5 rounded-lg font-bold";
-      
-      if (cat === "all") currentVocab = [...fullVocab];
-      else currentVocab = fullVocab.filter(i => i.cat === cat);
-      
-      currentCard = 0;
-      renderCard();
-    };
-
-    window.toggleFavorite = () => {
-      const btn = document.getElementById("favBtn");
-      const currentWord = currentVocab[currentCard].word;
-      if (favorites.has(currentWord)) {
-        favorites.delete(currentWord);
-        btn.classList.remove("text-amber-400");
-        btn.classList.add("text-zinc-400");
-      } else {
-        favorites.add(currentWord);
-        btn.classList.add("text-amber-400");
-        btn.classList.remove("text-zinc-400");
-      }
-      localStorage.setItem("anoss_favs", JSON.stringify([...favorites]));
-    };
-
-    // البطاقات
-    function renderCard() {
-      if (currentVocab.length === 0) {
-        document.getElementById("cardWord").textContent = "لا توجد كلمات";
-        return;
-      }
-      const item = currentVocab[currentCard];
-      document.getElementById("flashcard").classList.remove("rotate-y-180");
-      document.getElementById("cardWord").textContent = item.word;
-      document.getElementById("cardMeaning").textContent = item.meaning;
-      document.getElementById("cardExample").textContent = item.example;
-      document.getElementById("cardCat").textContent = item.cat === "Travel" ? "✈️ السفر" : "🏠 الحياة اليومية";
-      document.getElementById("cardCounter").textContent = `${currentCard + 1} / ${currentVocab.length}`;
-
-      const favBtn = document.getElementById("favBtn");
-      if (favorites.has(item.word)) favBtn.classList.add("text-amber-400");
-      else favBtn.classList.remove("text-amber-400");
-    }
-    window.flipCard = () => document.getElementById("flashcard").classList.toggle("rotate-y-180");
-    window.nextCard = () => { currentCard = (currentCard + 1) % currentVocab.length; renderCard(); };
-    window.prevCard = () => { currentCard = (currentCard - 1 + currentVocab.length) % currentVocab.length; renderCard(); };
-    window.speakWord = () => {
-      const u = new SpeechSynthesisUtterance(currentVocab[currentCard].word);
-      u.lang = "en-US";
-      speechSynthesis.speak(u);
-    };
-
-    // الاختبار مع مؤقت (Quiz Timer)
-    function loadQuiz() {
-      if (quizTimer) clearInterval(quizTimer);
-      secondsLeft = 15;
-      document.getElementById("quizTimer").textContent = secondsLeft + "s";
-      
-      const item = fullVocab[Math.floor(Math.random() * fullVocab.length)];
-      document.getElementById("quizWord").textContent = item.word;
-      document.getElementById("quizFeedback").textContent = "";
-      
-      let options = [item.meaning];
-      while (options.length < 4) {
-        const rand = fullVocab[Math.floor(Math.random() * fullVocab.length)].meaning;
-        if (!options.includes(rand)) options.push(rand);
-      }
-      options.sort(() => Math.random() - 0.5);
-      const box = document.getElementById("quizOptions");
-      box.innerHTML = "";
-      options.forEach(opt => {
-        const btn = document.createElement("button");
-        btn.className = "bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 py-3 rounded-xl font-bold transition";
-        btn.textContent = opt;
-        btn.onclick = () => {
-          clearInterval(quizTimer);
-          if (opt === item.meaning) {
-            userScore += 10;
-            syncScore();
-            document.getElementById("quizFeedback").textContent = "إجابة صحيحة! +10";
-            document.getElementById("quizFeedback").className = "text-sm font-bold text-emerald-400";
-            setTimeout(loadQuiz, 900);
-          } else {
-            document.getElementById("quizFeedback").textContent = "خطأ، حاول مرة أخرى";
-            document.getElementById("quizFeedback").className = "text-sm font-bold text-rose-400";
-          }
-        };
-        box.appendChild(btn);
-      });
-
-      quizTimer = setInterval(() => {
-        secondsLeft--;
-        document.getElementById("quizTimer").textContent = secondsLeft + "s";
-        if (secondsLeft <= 0) {
-          clearInterval(quizTimer);
-          document.getElementById("quizFeedback").textContent = "انتهى الوقت!";
-          document.getElementById("quizFeedback").className = "text-sm font-bold text-amber-400";
-          setTimeout(loadQuiz, 1000);
-        }
-      }, 1000);
-    }
-
-    // التحدي اليومي
-    window.checkDaily = function() {
-      const val = document.getElementById("dailyInput").value.trim();
-      const msg = document.getElementById("dailyMsg");
-      if (val.includes("نجاح")) {
-        if (!localStorage.getItem("anoss_daily_done")) {
-          userScore += 25;
-          localStorage.setItem("anoss_daily_done", "1");
-          syncScore();
-          msg.textContent = "ممتاز! حصلت على +25 نقطة 🎉";
-        } else {
-          msg.textContent = "إجابة صحيحة! (لقد أخذت نقاط التحدي مسبقاً)";
-        }
-        msg.className = "mt-3 text-sm font-bold text-emerald-400";
-      } else {
-        msg.textContent = "حاول مرة أخرى!";
-        msg.className = "mt-3 text-sm font-bold text-amber-400";
-      }
-    };
-
-    // الاسم
-    window.openNameModal = () => {
-      document.getElementById("nameInput").value = playerName === "ضيف" ? "" : playerName;
-      document.getElementById("nameModal").classList.remove("hidden");
-    };
-    window.closeNameModal = () => document.getElementById("nameModal").classList.add("hidden");
-    window.savePlayerName = () => {
-      const n = document.getElementById("nameInput").value.trim();
-      if (n) {
-        playerName = n;
-        localStorage.setItem("anoss_name", n);
-        document.getElementById("playerNameBtn").textContent = "👤 " + n;
-        syncScore();
-      }
-      closeNameModal();
-    };
-
-    renderCard();
-  </script>
+if(auth){
+  onAuthStateChanged(auth, async user=>{
+    currentUser = user;
+    syncChrome();
+    if(user){ await pullCloudProgress(user.uid); }
+    await loadLeaders(false);
+  });
+}
+render();
+loadLeaders(false);
+</script>
 </body>
 </html>
