@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,139 +8,224 @@
   :root {
     --font-ar: 'Cairo', 'Tajawal', system-ui, sans-serif;
     --font-en: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    --bg: #F6F7F4; --surface: #FFFFFF; --surface-2: #EEF2EC;
-    --border: #DFE5DC; --text: #182320; --muted: #647570;
-    --primary: #0D7C66; --primary-soft: #E4F3EF; --primary-text: #FFFFFF;
-    --ok: #0F766E; --ok-bg: #CCFBF1;
-    --bad: #B91C1C; --bad-bg: #FEE2E2;
-    --warn-bg: #FEF3C7; --warn-border: #F59E0B;
-    --sidebar-w: 224px;
+    --bg: #0D1110;
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(27,166,138,0.18), transparent 45%), radial-gradient(circle at 85% 90%, rgba(245,158,11,0.12), transparent 40%);
+    --glass: rgba(24, 33, 30, 0.72);
+    --glass-strong: rgba(26, 36, 33, 0.92);
+    --border: rgba(255, 255, 255, 0.09);
+    --text: #F1F5F3;
+    --muted: #93A59E;
+    --primary: #1FC2A1;
+    --primary-soft: rgba(31, 194, 161, 0.16);
+    --primary-text: #05201A;
+    --amber: #F59E0B;
+    --bad: #F87171;
+    --bad-bg: rgba(248, 113, 113, 0.15);
+    --ok: #34D399;
+    --ok-bg: rgba(52, 211, 153, 0.16);
+    --shadow: 0 12px 34px rgba(0,0,0,0.35);
+    --radius: 20px;
   }
-  [data-theme="dark"] {
-    --bg: #0F1513; --surface: #18221F; --surface-2: #131B18;
-    --border: #293833; --text: #ECF2EF; --muted: #8FA19B;
-    --primary: #1BA68A; --primary-soft: rgba(27,166,138,0.16); --primary-text: #06201A;
-    --ok: #34D399; --ok-bg: rgba(16,185,129,0.16);
-    --bad: #F87171; --bad-bg: rgba(239,68,68,0.16);
-    --warn-bg: rgba(245,158,11,0.15); --warn-border: rgba(245,158,11,0.45);
+  [data-theme="light"] {
+    --bg: #F3F6F4;
+    --bg-grad: radial-gradient(circle at 15% 10%, rgba(13,124,102,0.12), transparent 45%), radial-gradient(circle at 85% 90%, rgba(217,119,6,0.09), transparent 40%);
+    --glass: rgba(255, 255, 255, 0.80);
+    --glass-strong: rgba(255, 255, 255, 0.96);
+    --border: rgba(24, 35, 32, 0.09);
+    --text: #14201C;
+    --muted: #5A6E67;
+    --primary: #0D7C66;
+    --primary-soft: rgba(13, 124, 102, 0.11);
+    --primary-text: #FFFFFF;
+    --shadow: 0 10px 28px rgba(24,35,32,0.08);
   }
   *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--font-ar);background:var(--bg);color:var(--text);line-height:1.6}
+  body{
+    font-family:var(--font-ar);
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-attachment:fixed;
+    color:var(--text);
+    line-height:1.6;
+    min-height:100vh;
+  }
   button,input{font-family:inherit;color:inherit}
   button{cursor:pointer;border:none;background:none}
   .en{font-family:var(--font-en);direction:ltr;unicode-bidi:isolate}
 
-  .layout{display:flex;min-height:100vh}
-  .sidebar{width:var(--sidebar-w);position:fixed;inset:0 0 0 auto;background:var(--surface);border-left:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;gap:6px;z-index:30}
-  .brand{font-size:1.3rem;font-weight:800;padding:4px 10px 14px;border-bottom:1px solid var(--border);margin-bottom:6px;color:var(--primary)}
-  .nav-btn{width:100%;text-align:right;padding:10px 12px;border-radius:12px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;align-items:center}
-  .nav-btn.active{background:var(--primary-soft);color:var(--primary)}
-  .badge-count{background:var(--bad);color:#fff;font-size:0.72rem;padding:1px 7px;border-radius:999px}
-
-  .main{flex:1;margin-right:var(--sidebar-w);min-width:0}
-  .topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:10px 18px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
-  .pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .pill{background:var(--surface);border:1px solid var(--border);padding:5px 11px;border-radius:999px;font-size:0.84rem;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+  .app{max-width:980px;margin:0 auto;padding:16px 16px 90px}
+  .topbar{
+    position:sticky;top:12px;z-index:30;
+    background:var(--glass-strong);
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:8px 14px;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;
+    box-shadow:var(--shadow);
+    margin-bottom:20px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:1.1rem;color:var(--primary)}
+  .brand-dot{width:10px;height:10px;border-radius:50%;background:var(--amber);display:inline-block}
+  .pills{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .pill{
+    background:var(--primary-soft);
+    border:1px solid var(--border);
+    padding:4px 10px;border-radius:999px;
+    font-size:0.8rem;font-weight:700;
+    display:inline-flex;align-items:center;gap:5px;
+  }
   .avatar{width:20px;height:20px;border-radius:50%;object-fit:cover}
-  .tool-btn{background:var(--surface);border:1px solid var(--border);padding:6px 10px;border-radius:10px;font-size:0.8rem;font-weight:800}
+  .icon-btn{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--glass);border:1px solid var(--border);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:0.82rem;font-weight:800;
+  }
+  .x-btn{
+    width:36px;height:36px;border-radius:50%;
+    background:var(--bad-bg);color:var(--bad);
+    border:1px solid rgba(248,113,113,0.3);
+    display:inline-flex;align-items:center;justify-content:center;
+    font-size:1.15rem;font-weight:800;line-height:1;
+    transition:transform 0.15s;
+  }
+  .x-btn:hover{transform:scale(1.06)}
 
-  .container{max-width:920px;margin:0 auto;padding:20px 18px 44px}
-  .card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
+  .view{animation:fadeUp 0.28s cubic-bezier(0.22,1,0.36,1)}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .glass-card{
+    background:var(--glass);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+  }
+  .page-head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;
+    margin-bottom:16px;
+  }
+  .page-title{font-size:1.35rem;font-weight:800}
+
+  .home-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+    gap:12px;
+    margin-top:14px;
+  }
+  .tile{
+    background:var(--glass);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:18px 14px;
+    text-align:center;
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+    transition:transform 0.18s, border-color 0.18s;
+    box-shadow:var(--shadow);
+  }
+  .tile:hover{transform:translateY(-3px);border-color:var(--primary)}
+  .tile-ico{
+    width:50px;height:50px;border-radius:16px;
+    background:var(--primary-soft);color:var(--primary);
+    display:grid;place-items:center;font-size:1.45rem;
+  }
+  .tile b{font-size:0.98rem}
+  .tile small{color:var(--muted);font-size:0.76rem}
+
+  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+  .lvl-card{
+    background:var(--glass);border:1.5px solid var(--border);
+    border-radius:16px;padding:12px;text-align:right;
+  }
+  .lvl-card.active{border-color:var(--primary);background:var(--primary-soft)}
+  .bar{height:6px;background:rgba(255,255,255,0.08);border-radius:999px;overflow:hidden;margin-top:8px}
+  [data-theme="light"] .bar{background:rgba(0,0,0,0.08)}
+  .bar > i{display:block;height:100%;background:var(--primary)}
+
+  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+  .stage{
+    border:1px solid var(--border);border-radius:14px;padding:10px;
+    background:var(--glass);font-weight:700;font-size:0.86rem;
+  }
+  .stage.done{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
+
   .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .between{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 
-  .btn{padding:9px 15px;border-radius:11px;font-weight:700;font-size:0.9rem;display:inline-flex;align-items:center;gap:6px}
+  .btn{
+    padding:9px 15px;border-radius:12px;font-weight:700;font-size:0.88rem;
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  }
   .btn:disabled{opacity:0.45;cursor:not-allowed}
   .btn-primary{background:var(--primary);color:var(--primary-text)}
-  .btn-ghost{background:var(--surface-2);color:var(--text)}
-  .btn-danger{background:var(--bad-bg);color:var(--bad)}
-  .btn-sm{padding:6px 11px;font-size:0.8rem}
+  .btn-ghost{background:var(--primary-soft);color:var(--text);border:1px solid var(--border)}
+  .btn-danger{background:var(--bad-bg);color:var(--bad);border:1px solid rgba(248,113,113,0.3)}
+  .btn-sm{padding:6px 11px;font-size:0.78rem}
 
-  .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-  .lvl-card{background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:14px;text-align:right}
-  .lvl-card.active{border-color:var(--primary);background:var(--primary-soft)}
-  .bar{height:6px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin-top:8px}
-  .bar > i{display:block;height:100%;background:var(--primary)}
-
-  .stages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-  .stage{border:1px solid var(--border);border-radius:12px;padding:10px;text-align:right;background:var(--surface)}
-  .stage.done{border-color:var(--primary);background:var(--primary-soft)}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:12px}
   .chips,.pool{display:flex;flex-wrap:wrap;gap:7px;direction:ltr;margin:12px 0}
-  .chips{min-height:52px;padding:10px;border:1.5px dashed var(--border);border-radius:12px;background:var(--surface-2)}
-  .chip{background:var(--surface);border:1px solid var(--border);padding:7px 12px;border-radius:10px;font-family:var(--font-en);font-weight:700}
-  .chip:disabled{opacity:0.35}
+  .chips{min-height:54px;padding:10px;border:1.5px dashed var(--border);border-radius:14px;background:rgba(0,0,0,0.12)}
+  [data-theme="light"] .chips{background:rgba(0,0,0,0.03)}
+  .chip{background:var(--glass-strong);border:1px solid var(--border);padding:7px 12px;border-radius:10px;font-family:var(--font-en);font-weight:700}
+  .chip:disabled{opacity:0.32}
 
-  .opt{width:100%;text-align:right;padding:11px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;font-weight:700;background:var(--surface)}
+  .opt{width:100%;text-align:right;padding:11px 14px;border:1px solid var(--border);border-radius:12px;margin-bottom:8px;font-weight:700;background:var(--glass)}
   .opt.ok{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
   .opt.bad{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
 
-  .input{width:100%;padding:11px 13px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg);font-size:1rem;font-weight:700}
-  .notice{background:var(--warn-bg);border:1px solid var(--warn-border);border-radius:12px;padding:11px 14px;margin-top:10px;font-size:0.9rem}
+  .input{width:100%;padding:11px 13px;border-radius:12px;border:1px solid var(--border);background:var(--glass-strong);font-size:0.98rem;font-weight:700}
+  .notice{background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.4);border-radius:12px;padding:11px 14px;margin-top:10px;font-size:0.88rem}
 
-  .leader{display:flex;justify-content:space-between;align-items:center;padding:11px 14px;border-radius:12px;background:var(--surface-2);margin-bottom:8px}
-  .leader.me{outline:1.5px solid var(--primary);background:var(--primary-soft)}
+  .leader{
+    display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:12px 14px;border-radius:14px;border:1px solid var(--border);
+    background:var(--glass-strong);margin-bottom:8px;
+  }
+  .leader.me{border-color:var(--primary);background:var(--primary-soft)}
 
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.45);display:none;align-items:center;justify-content:center;padding:16px;z-index:60}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,0.58);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:16px;z-index:80}
   .modal.open{display:flex}
-  .modal-box{background:var(--surface);border:1px solid var(--border);border-radius:20px;max-width:540px;width:100%;padding:20px}
+  .modal-box{background:var(--glass-strong);border:1px solid var(--border);border-radius:22px;max-width:520px;width:100%;padding:20px;box-shadow:var(--shadow)}
 
-  .bottom-nav{display:none;position:fixed;inset:auto 0 0 0;background:var(--surface);border-top:1px solid var(--border);grid-template-columns:repeat(5,1fr);z-index:40}
-  .bottom-nav button{padding:9px 4px;font-size:0.74rem;font-weight:700;color:var(--muted)}
-  .bottom-nav button.active{color:var(--primary)}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--primary);color:var(--primary-text);padding:9px 18px;border-radius:999px;font-weight:800;font-size:0.85rem;z-index:99;box-shadow:var(--shadow)}
 
-  .toast{position:fixed;top:68px;left:16px;background:var(--primary);color:var(--primary-text);padding:9px 14px;border-radius:10px;font-weight:700;font-size:0.85rem;z-index:90}
-
-  @media (max-width:860px){
-    .sidebar{display:none}
-    .main{margin-right:0;padding-bottom:64px}
-    .bottom-nav{display:grid}
+  @media (max-width:640px){
     .levels,.stages{grid-template-columns:1fr}
+    .home-grid{grid-template-columns:repeat(2,1fr)}
+    .topbar{border-radius:22px}
   }
 </style>
 </head>
 <body>
-<div class="layout">
-  <aside class="sidebar">
-    <div class="brand">إتقان <span class="en" style="font-size:0.75rem;color:var(--muted)">A1–B1</span></div>
-    <button class="nav-btn active" data-tab="path">المسار</button>
-    <button class="nav-btn" data-tab="vocab">المفردات</button>
-    <button class="nav-btn" data-tab="practice">التدريب</button>
-    <button class="nav-btn" data-tab="review">المراجعة <span class="badge-count" id="srs-badge" hidden>0</span></button>
-    <button class="nav-btn" data-tab="leaders">المتصدرون</button>
-    <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--border)">
-      <button class="btn btn-danger btn-sm" style="width:100%" id="reset-btn">تصفير التقدم</button>
+<div class="app">
+  <header class="topbar">
+    <div class="brand" id="go-home" style="cursor:pointer">
+      <span class="brand-dot"></span>
+      إتقان
     </div>
-  </aside>
+    <div class="pills">
+      <span class="pill">🔥 <b id="ui-streak">0</b></span>
+      <span class="pill">⚡ <b id="ui-xp">0</b> XP</span>
+      <span class="pill">
+        <img class="avatar" id="ui-avatar" alt="" hidden />
+        <span id="ui-name">ضيف</span>
+      </span>
+    </div>
+    <div class="row">
+      <button class="btn btn-primary btn-sm" id="google-btn">دخول Google</button>
+      <button class="icon-btn" id="accent-btn" title="تبديل اللهجة">US</button>
+      <button class="icon-btn" id="theme-btn" title="تبديل الثيم">☀️</button>
+    </div>
+  </header>
 
-  <div class="main">
-    <header class="topbar">
-      <div class="pills">
-        <span class="pill">🔥 <b id="ui-streak">0</b></span>
-        <span class="pill">⚡ <b id="ui-xp">0</b> XP</span>
-        <span class="pill" id="ui-user-pill">
-          <img class="avatar" id="ui-avatar" alt="" hidden />
-          <span id="ui-name">ضيف</span>
-        </span>
-      </div>
-      <div class="row">
-        <button class="btn btn-primary btn-sm" id="google-btn">دخول بـ Google</button>
-        <button class="tool-btn" id="accent-btn">US</button>
-        <button class="tool-btn" id="theme-btn">🌙</button>
-      </div>
-    </header>
-    <main class="container" id="app"></main>
-  </div>
+  <main id="view-root" class="view"></main>
 </div>
-
-<nav class="bottom-nav">
-  <button class="active" data-tab="path">المسار</button>
-  <button data-tab="vocab">المفردات</button>
-  <button data-tab="practice">التدريب</button>
-  <button data-tab="review">المراجعة</button>
-  <button data-tab="leaders">المتصدرون</button>
-</nav>
 
 <div class="modal" id="modal">
   <div class="modal-box" id="modal-body"></div>
@@ -148,8 +233,11 @@
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import { getFirestore, doc, setDoc, getDoc, collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, doc, setDoc, getDoc, deleteDoc, collection, query, orderBy, limit, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+// ضع إيميلك هنا ليظهر لك زر لوحة الأدمن
+const ADMIN_EMAILS = ['YOUR_EMAIL@gmail.com'];
 
 const firebaseConfig = {
   apiKey: "AIzaSyBjQ8H3EV7RuRIwSNI1jvyotDPEeLWLfw8",
@@ -167,15 +255,15 @@ try {
   const app = initializeApp(firebaseConfig);
   auth = getAuth(app);
   db = getFirestore(app);
+  getRedirectResult(auth).catch(()=>{});
 } catch {}
 
-const KEY = 'itqan_google_v1';
+const KEY = 'itqan_glass_v1';
 const LEVELS = [
   { id: 'A1', label: 'مبتدئ A1' },
   { id: 'A2', label: 'أساسي A2' },
   { id: 'B1', label: 'متوسط B1' },
 ];
-
 const UNITS = [
   { id:'a1_1', lvl:'A1', title:'التحيات و Verb to Be', rule:'am مع I، is للمفرد، are للجمع و you.', ex:'She is from Iraq.' },
   { id:'a1_2', lvl:'A1', title:'المضارع البسيط', rule:'نضيف s للفعل مع he/she/it في العادات.', ex:'He wakes up at six.' },
@@ -192,7 +280,6 @@ const UNITS = [
   { id:'b1_3', lvl:'B1', title:'الروابط والأفعال المركبة', rule:'although للتناقض، give up يستسلم.', ex:'Although it rained, we walked.' },
   { id:'b1_4', lvl:'B1', title:'Gerunds بعد حروف الجر', rule:'بعد حرف الجر يأتي V-ing.', ex:'I look forward to meeting you.' },
 ];
-
 const VOCAB = [
   { word:'receipt', ar:'إيصال دفع', ex:'Keep the receipt, please.' },
   { word:'deadline', ar:'موعد نهائي', ex:'Submit before the deadline.' },
@@ -201,18 +288,15 @@ const VOCAB = [
   { word:'advice', ar:'نصيحة', ex:'Thanks for your advice.' },
   { word:'reliable', ar:'موثوق', ex:'This is a reliable app.' },
 ];
-
 const SENTENCES = [
   { ar:'أتطلع للقائك قريباً.', words:['I','look','forward','to','meeting','you'], key:'look forward to' },
   { ar:'لم أخرج بالأمس.', words:["I","didn't",'go','out','yesterday'], key:"didn't go" },
 ];
-
 const DICT = [
   { word:'receipt', ar:'إيصال دفع' },
   { word:'deadline', ar:'موعد نهائي' },
   { word:'although', ar:'على الرغم من' },
 ];
-
 const STORY = {
   title:'A Quick Trip',
   text:'Ali took an early bus to visit his friend. Although it rained, they had a great day.',
@@ -223,28 +307,27 @@ const STORY = {
 
 function load(){
   const base = {
-    tab: 'path', lvl: 'A1', mode: 'order',
-    xp: 0, streak: 0, accent: 'en-US', theme: 'light',
-    done: {}, srs: [], leaders: [], storyAnswered: null
+    view:'home', lvl:'A1', mode:'order',
+    xp:0, streak:0, accent:'en-US', theme:'dark',
+    done:{}, srs:[], leaders:[], storyAnswered:null
   };
   try { return { ...base, ...(JSON.parse(localStorage.getItem(KEY)) || {}) }; }
   catch { return base; }
 }
-
 const state = load();
 let currentUser = null;
 let sIdx = 0, placed = [], checkMsg = '', dIdx = 0, dMsg = '';
-let pool = makePool(sIdx);
+let pool = SENTENCES[sIdx].words.map((w,i)=>({w,i})).sort(()=>Math.random()-0.5);
 
-function makePool(i){
-  return SENTENCES[i].words.map((w,idx)=>({w,idx})).sort(()=>Math.random()-0.5);
+function isAdmin(){
+  return !!currentUser?.email && ADMIN_EMAILS.map(e=>e.toLowerCase()).includes(currentUser.email.toLowerCase());
 }
 function save(){ localStorage.setItem(KEY, JSON.stringify(state)); }
 function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function toast(msg){
-  const el = document.createElement('div');
-  el.className = 'toast'; el.textContent = msg;
-  document.body.appendChild(el); setTimeout(()=>el.remove(), 2400);
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t); setTimeout(()=>t.remove(), 2200);
 }
 function speak(text){
   if(!('speechSynthesis' in window)) return;
@@ -255,33 +338,30 @@ function speak(text){
 
 async function signInGoogle(){
   if(!auth) return toast('تعذر تهيئة Firebase Auth');
+  const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
   try {
-    await signInWithPopup(auth, provider);
-    toast('تم تسجيل الدخول بحساب Google');
-  } catch (err) {
-    if(err?.code === 'auth/popup-blocked' || err?.code === 'auth/operation-not-supported-in-this-environment'){
-      await signInWithRedirect(auth, provider);
-    } else {
-      toast('تأكد من تفعيل Google في Firebase Auth');
-    }
+    if(isMobile) await signInWithRedirect(auth, provider);
+    else { await signInWithPopup(auth, provider); toast('تم تسجيل الدخول'); }
+  } catch (e) {
+    toast(`فشل الدخول: ${e?.code || 'تحقق من الإعدادات'}`);
   }
 }
 
 async function pushScore(forceZero=false){
   if(!db || !currentUser) return;
   const completed = Object.values(state.done).filter(Boolean).length;
-  const payload = {
-    name: currentUser.displayName || currentUser.email?.split('@')[0] || 'متعلم',
-    photoURL: currentUser.photoURL || '',
-    score: forceZero ? 0 : state.xp,
-    completedStages: forceZero ? 0 : completed,
-    streak: forceZero ? 0 : state.streak,
-    done: forceZero ? {} : state.done,
-    srs: forceZero ? [] : state.srs,
-    updatedAt: new Date().toISOString()
-  };
   try {
-    await setDoc(doc(db, 'leaderboard', currentUser.uid), payload, { merge: true });
+    await setDoc(doc(db, 'leaderboard', currentUser.uid), {
+      name: currentUser.displayName || currentUser.email?.split('@')[0] || 'متعلم',
+      email: currentUser.email || '',
+      photoURL: currentUser.photoURL || '',
+      score: forceZero ? 0 : state.xp,
+      completedStages: forceZero ? 0 : completed,
+      streak: forceZero ? 0 : state.streak,
+      done: forceZero ? {} : state.done,
+      srs: forceZero ? [] : state.srs,
+      updatedAt: new Date().toISOString()
+    }, { merge: true });
   } catch {}
 }
 
@@ -295,21 +375,20 @@ async function pullCloudProgress(uid){
     state.streak = Math.max(state.streak, Number(data.streak || 0));
     state.done = { ...(data.done || {}), ...state.done };
     state.srs = Array.from(new Set([...(data.srs || []), ...state.srs]));
-    save();
-    await pushScore(false);
+    save(); await pushScore(false);
   } catch {}
 }
 
-async function loadLeaders(showToast=false){
+async function loadLeaders(show=false){
   if(!db) return;
   try {
-    const snap = await getDocs(query(collection(db, 'leaderboard'), orderBy('score', 'desc'), limit(20)));
+    const snap = await getDocs(query(collection(db, 'leaderboard'), orderBy('score', 'desc'), limit(30)));
     state.leaders = snap.docs.map(d=>({ id: d.id, ...d.data() }));
     save();
-    if(state.tab === 'leaders') render();
-    if(showToast) toast('تم تحديث القائمة');
+    if(state.view === 'leaders' || state.view === 'admin') render();
+    if(show) toast('تم تحديث القائمة');
   } catch {
-    if(showToast) toast('تعذر التحديث الآن');
+    if(show) toast('تعذر جلب القائمة');
   }
 }
 
@@ -318,9 +397,12 @@ function addXP(n){
   if(!state.streak) state.streak = 1;
   save(); syncChrome(); pushScore(false);
 }
-
-function addSRS(word){
-  if(!state.srs.includes(word)){ state.srs.push(word); save(); syncChrome(); toast('أُضيفت للمراجعة'); }
+function addSRS(w){
+  if(!state.srs.includes(w)){ state.srs.push(w); save(); toast('أُضيفت للمراجعة'); }
+}
+function go(v){
+  state.view = v; save(); render();
+  if(v === 'leaders' || v === 'admin') loadLeaders(false);
 }
 
 function syncChrome(){
@@ -331,22 +413,22 @@ function syncChrome(){
   document.getElementById('ui-streak').textContent = state.streak;
 
   const gBtn = document.getElementById('google-btn');
-  const avatar = document.getElementById('ui-avatar');
-  const nameEl = document.getElementById('ui-name');
+  const av = document.getElementById('ui-avatar');
+  const nm = document.getElementById('ui-name');
   if(currentUser){
-    nameEl.textContent = currentUser.displayName || currentUser.email || 'حساب Google';
+    nm.textContent = currentUser.displayName || 'حساب Google';
     gBtn.textContent = 'خروج';
-    if(currentUser.photoURL){ avatar.src = currentUser.photoURL; avatar.hidden = false; }
-    else { avatar.hidden = true; }
+    if(currentUser.photoURL){ av.src = currentUser.photoURL; av.hidden = false; } else av.hidden = true;
   } else {
-    nameEl.textContent = 'ضيف';
-    gBtn.textContent = 'دخول بـ Google';
-    avatar.hidden = true;
+    nm.textContent = 'ضيف'; gBtn.textContent = 'دخول Google'; av.hidden = true;
   }
+}
 
-  const badge = document.getElementById('srs-badge');
-  badge.hidden = !state.srs.length; badge.textContent = state.srs.length;
-  document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active', b.dataset.tab === state.tab));
+function pageHeader(title){
+  return `<div class="page-head">
+    <h2 class="page-title">${title}</h2>
+    <button class="x-btn" id="back-x" title="رجوع للرئيسية" aria-label="رجوع">×</button>
+  </div>`;
 }
 
 function openRule(unitId){
@@ -355,10 +437,16 @@ function openRule(unitId){
   if(!state.done[u.id+'_r']){ state.done[u.id+'_r']=true; addXP(10); }
   const modal = document.getElementById('modal');
   document.getElementById('modal-body').innerHTML = `
-    <div class="between" style="margin-bottom:10px"><strong>${u.title}</strong><button class="btn btn-ghost btn-sm" id="close-m">إغلاق</button></div>
-    <p style="color:var(--muted);margin-bottom:12px">${u.rule}</p>
-    <div class="card" style="background:var(--surface-2);margin:0">
-      <div class="between"><span class="en" style="font-weight:800">${u.ex}</span><button class="btn btn-ghost btn-sm" id="say-ex">🔊</button></div>
+    <div class="between" style="margin-bottom:12px">
+      <strong>${u.title}</strong>
+      <button class="x-btn" id="close-m" aria-label="إغلاق">×</button>
+    </div>
+    <p style="color:var(--muted);margin-bottom:14px">${u.rule}</p>
+    <div class="glass-card" style="margin:0;background:var(--primary-soft)">
+      <div class="between">
+        <span class="en" style="font-weight:800">${u.ex}</span>
+        <button class="btn btn-ghost btn-sm" id="say-ex">🔊</button>
+      </div>
     </div>`;
   modal.classList.add('open');
   document.getElementById('close-m').onclick = ()=>modal.classList.remove('open');
@@ -368,11 +456,54 @@ function openRule(unitId){
 
 function render(){
   syncChrome();
-  const app = document.getElementById('app');
+  const root = document.getElementById('view-root');
+  root.className = 'view';
+  void root.offsetWidth;
 
-  if(state.tab === 'path'){
+  if(state.view === 'home'){
+    const doneTotal = Object.values(state.done).filter(Boolean).length;
+    const pct = Math.round(doneTotal / (UNITS.length * 3) * 100);
+    root.innerHTML = `
+      <div class="glass-card">
+        <div class="between">
+          <div>
+            <h1 style="font-size:1.55rem;font-weight:800">أهلاً بك في إتقان</h1>
+            <p style="color:var(--muted);font-size:0.9rem">مسار مبسّط من A1 إلى B1 — تقدّمك الحالي: <b>${pct}%</b></p>
+          </div>
+          <button class="btn btn-primary" data-go="path">أكمل التعلّم</button>
+        </div>
+        <div class="bar"><i style="width:${pct}%"></i></div>
+      </div>
+
+      <div class="home-grid">
+        <button class="tile" data-go="path">
+          <span class="tile-ico">🗺️</span><b>المسار</b><small>14 وحدة A1–B1</small>
+        </button>
+        <button class="tile" data-go="vocab">
+          <span class="tile-ico">📚</span><b>المفردات</b><small>نطق وأمثلة</small>
+        </button>
+        <button class="tile" data-go="practice">
+          <span class="tile-ico">🧩</span><b>التدريب</b><small>ترتيب وإملاء وقراءة</small>
+        </button>
+        <button class="tile" data-go="review">
+          <span class="tile-ico">🔁</span><b>المراجعة</b><small>${state.srs.length} كلمات</small>
+        </button>
+        <button class="tile" data-go="leaders">
+          <span class="tile-ico">🏆</span><b>المتصدرون</b><small>أفضل المتفاعلين</small>
+        </button>
+        ${isAdmin() ? `
+        <button class="tile" data-go="admin" style="border-color:var(--amber)">
+          <span class="tile-ico" style="color:var(--amber);background:rgba(245,158,11,0.16)">🛡️</span>
+          <b>لوحة الأدمن</b><small>إدارة المتفاعلين</small>
+        </button>` : ''}
+      </div>
+    `;
+    root.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+  }
+
+  else if(state.view === 'path'){
     const units = UNITS.filter(u=>u.lvl===state.lvl);
-    app.innerHTML = `
+    root.innerHTML = `${pageHeader('المسار التعليمي')}
       <div class="levels">${LEVELS.map(l=>{
         const list = UNITS.filter(u=>u.lvl===l.id);
         const done = list.reduce((a,u)=>a+['r','v','p'].filter(s=>state.done[u.id+'_'+s]).length,0);
@@ -383,46 +514,46 @@ function render(){
         </button>`;
       }).join('')}</div>
       ${units.map((u,i)=>`
-        <div class="card">
+        <div class="glass-card">
           <div class="between"><b>${i+1}. ${u.title}</b><span class="en" style="color:var(--primary);font-weight:800">${u.lvl}</span></div>
           <div class="stages">
             <button class="stage ${state.done[u.id+'_r']?'done':''}" data-rule="${u.id}">القاعدة ${state.done[u.id+'_r']?'✓':''}</button>
-            <button class="stage ${state.done[u.id+'_v']?'done':''}" data-go="vocab" data-u="${u.id}">المفردات ${state.done[u.id+'_v']?'✓':''}</button>
-            <button class="stage ${state.done[u.id+'_p']?'done':''}" data-go="practice" data-u="${u.id}">التدريب ${state.done[u.id+'_p']?'✓':''}</button>
+            <button class="stage ${state.done[u.id+'_v']?'done':''}" data-st="vocab" data-u="${u.id}">المفردات ${state.done[u.id+'_v']?'✓':''}</button>
+            <button class="stage ${state.done[u.id+'_p']?'done':''}" data-st="practice" data-u="${u.id}">التدريب ${state.done[u.id+'_p']?'✓':''}</button>
           </div>
         </div>`).join('')}`;
-    app.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{state.lvl=b.dataset.lvl;save();render()});
-    app.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>openRule(b.dataset.rule));
-    app.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{
-      const k = b.dataset.u + (b.dataset.go==='vocab'?'_v':'_p');
+    root.querySelectorAll('[data-lvl]').forEach(b=>b.onclick=()=>{state.lvl=b.dataset.lvl;save();render()});
+    root.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>openRule(b.dataset.rule));
+    root.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{
+      const k = b.dataset.u + (b.dataset.st==='vocab'?'_v':'_p');
       if(!state.done[k]){ state.done[k]=true; addXP(10); }
-      state.tab = b.dataset.go; save(); render();
+      go(b.dataset.st);
     });
   }
 
-  else if(state.tab === 'vocab'){
-    app.innerHTML = `<div class="grid">${VOCAB.map(v=>`
-      <div class="card">
-        <div class="between"><b class="en" style="font-size:1.15rem">${v.word}</b><button class="btn btn-ghost btn-sm" data-say="${v.word}">🔊</button></div>
-        <div style="color:var(--primary);font-weight:700">${v.ar}</div>
-        <div class="en" style="font-size:0.88rem;color:var(--muted);margin:6px 0">${v.ex}</div>
-        <button class="btn btn-ghost btn-sm" data-srs="${v.word}">+ مراجعة</button>
-      </div>`).join('')}</div>`;
-    app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
-    app.querySelectorAll('[data-srs]').forEach(b=>b.onclick=()=>addSRS(b.dataset.srs));
+  else if(state.view === 'vocab'){
+    root.innerHTML = `${pageHeader('المفردات')}
+      <div class="grid">${VOCAB.map(v=>`
+        <div class="glass-card" style="margin:0">
+          <div class="between"><b class="en" style="font-size:1.15rem">${v.word}</b><button class="btn btn-ghost btn-sm" data-say="${v.word}">🔊</button></div>
+          <div style="color:var(--primary);font-weight:700">${v.ar}</div>
+          <div class="en" style="font-size:0.86rem;color:var(--muted);margin:6px 0">${v.ex}</div>
+          <button class="btn btn-ghost btn-sm" data-srs="${v.word}">+ مراجعة</button>
+        </div>`).join('')}</div>`;
+    root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    root.querySelectorAll('[data-srs]').forEach(b=>b.onclick=()=>addSRS(b.dataset.srs));
   }
 
-  else if(state.tab === 'practice'){
-    const s = SENTENCES[sIdx];
-    const d = DICT[dIdx];
-    app.innerHTML = `
+  else if(state.view === 'practice'){
+    const s = SENTENCES[sIdx], d = DICT[dIdx];
+    root.innerHTML = `${pageHeader('التدريب النشط')}
       <div class="row" style="margin-bottom:12px">
         <button class="btn ${state.mode==='order'?'btn-primary':'btn-ghost'}" data-mode="order">ترتيب جملة</button>
         <button class="btn ${state.mode==='dict'?'btn-primary':'btn-ghost'}" data-mode="dict">إملاء</button>
         <button class="btn ${state.mode==='story'?'btn-primary':'btn-ghost'}" data-mode="story">قراءة</button>
       </div>
       ${state.mode==='order' ? `
-        <div class="card">
+        <div class="glass-card">
           <div class="between"><b>${s.ar}</b><button class="btn btn-ghost btn-sm" data-say="${s.words.join(' ')}">🔊</button></div>
           <div class="chips">${placed.map((pi,pos)=>`<button class="chip" data-rm="${pos}">${pool[pi].w}</button>`).join('')}</div>
           <div class="pool">${pool.map((item,pi)=>`<button class="chip" data-add="${pi}" ${placed.includes(pi)?'disabled':''}>${item.w}</button>`).join('')}</div>
@@ -432,7 +563,7 @@ function render(){
           </div>
           ${checkMsg ? `<div class="notice">${checkMsg}</div>` : ''}
         </div>` : state.mode==='dict' ? `
-        <div class="card">
+        <div class="glass-card">
           <div class="between"><b>اكتب الكلمة: ${d.ar}</b><button class="btn btn-ghost btn-sm" data-say="${d.word}">🔊</button></div>
           <input class="input" id="dict-in" style="margin:12px 0" placeholder="Type here..." />
           <div class="row">
@@ -441,7 +572,7 @@ function render(){
           </div>
           ${dMsg ? `<div class="notice">${dMsg}</div>` : ''}
         </div>` : `
-        <div class="card">
+        <div class="glass-card">
           <div class="between"><b class="en">${STORY.title}</b><button class="btn btn-ghost btn-sm" data-say="${STORY.text}">🔊</button></div>
           <p class="en" style="margin:10px 0">${STORY.text}</p>
           <b style="display:block;margin-bottom:8px">${STORY.q}</b>
@@ -449,99 +580,155 @@ function render(){
             const cls = state.storyAnswered===null ? '' : (i===STORY.ans ? 'ok' : (state.storyAnswered===i ? 'bad' : ''));
             return `<button class="opt ${cls}" data-ans="${i}"><span class="en">${o}</span></button>`;
           }).join('')}
-        </div>`}
-    `;
-    app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();render()});
-    app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
-    app.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{placed.push(+b.dataset.add);render()});
-    app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{placed.splice(+b.dataset.rm,1);render()});
-    app.querySelector('#chk-order')?.addEventListener('click',()=>{
+        </div>`}`;
+    root.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;save();render()});
+    root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    root.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>{placed.push(+b.dataset.add);render()});
+    root.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{placed.splice(+b.dataset.rm,1);render()});
+    root.querySelector('#chk-order')?.addEventListener('click',()=>{
       const got = placed.map(i=>pool[i].w).join(' ');
       if(got === s.words.join(' ')){ addXP(12); checkMsg = 'ممتاز! +12 XP'; toast('صحيح'); }
       else { addSRS(s.key); checkMsg = `الصواب: <span class="en">${s.words.join(' ')}</span>`; }
       render();
     });
-    app.querySelector('#next-order')?.addEventListener('click',()=>{
-      sIdx = (sIdx+1)%SENTENCES.length; placed=[]; checkMsg=''; pool=makePool(sIdx); render();
+    root.querySelector('#next-order')?.addEventListener('click',()=>{
+      sIdx = (sIdx+1)%SENTENCES.length; placed=[]; checkMsg='';
+      pool = SENTENCES[sIdx].words.map((w,i)=>({w,i})).sort(()=>Math.random()-0.5);
+      render();
     });
-    const dictIn = app.querySelector('#dict-in');
-    const checkDict = ()=>{
-      const val = (dictIn?.value||'').trim().toLowerCase();
-      if(val === d.word){ addXP(12); dMsg = 'إملاء صحيح! +12 XP'; toast('ممتاز'); }
+    const dIn = root.querySelector('#dict-in');
+    const doDict = ()=>{
+      const v = (dIn?.value||'').trim().toLowerCase();
+      if(v === d.word){ addXP(12); dMsg = 'إملاء صحيح! +12 XP'; toast('ممتاز'); }
       else { addSRS(d.word); dMsg = `الصواب: <span class="en">${d.word}</span>`; }
       render();
     };
-    app.querySelector('#chk-dict')?.addEventListener('click', checkDict);
-    dictIn?.addEventListener('keydown', e=>{ if(e.key==='Enter') checkDict(); });
-    app.querySelector('#next-dict')?.addEventListener('click',()=>{ dIdx=(dIdx+1)%DICT.length; dMsg=''; render(); });
-    app.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
-      if(state.storyAnswered !== null) return;
+    root.querySelector('#chk-dict')?.addEventListener('click', doDict);
+    dIn?.addEventListener('keydown', e=>{ if(e.key==='Enter') doDict(); });
+    root.querySelector('#next-dict')?.addEventListener('click',()=>{ dIdx=(dIdx+1)%DICT.length; dMsg=''; render(); });
+    root.querySelectorAll('[data-ans]').forEach(b=>b.onclick=()=>{
+      if(state.storyAnswered!==null) return;
       const i = +b.dataset.ans; state.storyAnswered = i; save();
-      if(i === STORY.ans){ addXP(15); toast('صحيح +15 XP'); } else toast('غير صحيح');
+      if(i===STORY.ans){ addXP(15); toast('صحيح +15 XP'); } else toast('غير صحيح');
       render();
     });
   }
 
-  else if(state.tab === 'review'){
-    app.innerHTML = `<div class="card">
-      <h2 style="margin-bottom:10px">المراجعة</h2>
-      ${state.srs.length ? state.srs.map((w,i)=>`
-        <div class="leader">
-          <b class="en">${esc(w)}</b>
-          <div class="row">
-            <button class="btn btn-ghost btn-sm" data-say="${esc(w)}">🔊</button>
-            <button class="btn btn-primary btn-sm" data-done="${i}">حفظت (+8)</button>
-          </div>
-        </div>`).join('') : '<p style="color:var(--muted)">لا توجد كلمات للمراجعة حالياً.</p>'}
-    </div>`;
-    app.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
-    app.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{ state.srs.splice(+b.dataset.done,1); addXP(8); render(); });
+  else if(state.view === 'review'){
+    root.innerHTML = `${pageHeader('المراجعة الذكية')}
+      <div class="glass-card">
+        ${state.srs.length ? state.srs.map((w,i)=>`
+          <div class="leader">
+            <b class="en">${esc(w)}</b>
+            <div class="row">
+              <button class="btn btn-ghost btn-sm" data-say="${esc(w)}">🔊</button>
+              <button class="btn btn-primary btn-sm" data-done="${i}">حفظت (+8)</button>
+            </div>
+          </div>`).join('') : '<p style="color:var(--muted)">لا توجد كلمات للمراجعة حالياً.</p>'}
+      </div>`;
+    root.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+    root.querySelectorAll('[data-done]').forEach(b=>b.onclick=()=>{ state.srs.splice(+b.dataset.done,1); addXP(8); render(); });
   }
 
-  else {
+  else if(state.view === 'leaders'){
     const rows = state.leaders.length ? state.leaders : [{ id: currentUser?.uid || 'guest', name: currentUser?.displayName || 'ضيف', score: state.xp }];
-    app.innerHTML = `<div class="card">
-      <div class="between" style="margin-bottom:12px">
-        <h2>أفضل المتفاعلين</h2>
-        <div class="row">
-          ${!currentUser ? '<button class="btn btn-primary btn-sm" id="lead-google">دخول بـ Google</button>' : ''}
+    root.innerHTML = `${pageHeader('أفضل المتفاعلين')}
+      <div class="glass-card">
+        <div class="between" style="margin-bottom:12px">
+          <span style="color:var(--muted);font-size:0.86rem">تحديث مباشر من Firestore</span>
           <button class="btn btn-ghost btn-sm" id="ref-l">تحديث</button>
         </div>
-      </div>
-      ${rows.map((r,i)=>`
-        <div class="leader ${currentUser && r.id===currentUser.uid?'me':''}">
-          <div class="row">
-            <b>${i===0?'🥇':i===1?'🥈':i===2?'🥉':`#${i+1}`}</b>
-            ${r.photoURL ? `<img class="avatar" src="${esc(r.photoURL)}" alt="" />` : ''}
-            <b>${esc(r.name||'متعلم')}</b>
-          </div>
-          <b>${Number(r.score||0)} XP</b>
-        </div>`).join('')}
-    </div>`;
-    app.querySelector('#lead-google')?.addEventListener('click', signInGoogle);
-    app.querySelector('#ref-l').onclick = ()=>loadLeaders(true);
+        ${rows.map((r,i)=>`
+          <div class="leader ${currentUser && r.id===currentUser.uid?'me':''}">
+            <div class="row">
+              <b>${i===0?'🥇':i===1?'🥈':i===2?'🥉':`#${i+1}`}</b>
+              ${r.photoURL ? `<img class="avatar" src="${esc(r.photoURL)}" alt="" />` : ''}
+              <b>${esc(r.name||'متعلم')}</b>
+            </div>
+            <b>${Number(r.score||0)} XP</b>
+          </div>`).join('')}
+      </div>`;
+    root.querySelector('#ref-l').onclick = ()=>loadLeaders(true);
   }
+
+  else if(state.view === 'admin'){
+    if(!isAdmin()){
+      root.innerHTML = `${pageHeader('غير مصرح')}
+        <div class="glass-card"><p style="color:var(--bad)">هذه الصفحة مخصصة للأدمن فقط.</p></div>`;
+    } else {
+      root.innerHTML = `${pageHeader('لوحة الأدمن 🛡️')}
+        <div class="glass-card" style="border-color:var(--amber)">
+          <div class="between">
+            <div>
+              <b>التحكم بقائمة المتفاعلين</b>
+              <div style="color:var(--muted);font-size:0.84rem">عدد المتفاعلين الحالي: ${state.leaders.length}</div>
+            </div>
+            <div class="row">
+              <button class="btn btn-ghost btn-sm" id="adm-ref">تحديث</button>
+              <button class="btn btn-danger btn-sm" id="adm-zero-all">تصفير نقاط الجميع</button>
+              <button class="btn btn-danger btn-sm" id="adm-clear-all">حذف القائمة بالكامل</button>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card">
+          ${state.leaders.length ? state.leaders.map(r=>`
+            <div class="leader">
+              <div>
+                <b>${esc(r.name||'متعلم')}</b>
+                <div style="color:var(--muted);font-size:0.78rem" class="en">${esc(r.email||r.id)}</div>
+              </div>
+              <div class="row">
+                <b>${Number(r.score||0)} XP</b>
+                <button class="btn btn-ghost btn-sm" data-zero-one="${esc(r.id)}">تصفير</button>
+                <button class="btn btn-danger btn-sm" data-del-one="${esc(r.id)}">حذف</button>
+              </div>
+            </div>`).join('') : '<p style="color:var(--muted)">القائمة فارغة.</p>'}
+        </div>`;
+      root.querySelector('#adm-ref').onclick = ()=>loadLeaders(true);
+      root.querySelector('#adm-zero-all').onclick = async ()=>{
+        if(!confirm('تصفير نقاط جميع المتفاعلين إلى 0؟')) return;
+        for(const r of state.leaders){
+          await setDoc(doc(db, 'leaderboard', r.id), { score: 0, completedStages: 0, updatedAt: new Date().toISOString() }, { merge: true });
+        }
+        state.xp = 0; save(); syncChrome(); toast('تم تصفير نقاط الجميع'); await loadLeaders(false);
+      };
+      root.querySelector('#adm-clear-all').onclick = async ()=>{
+        if(!confirm('حذف جميع السجلات من لوحة المتفاعلين نهائياً؟')) return;
+        for(const r of state.leaders){
+          await deleteDoc(doc(db, 'leaderboard', r.id));
+        }
+        state.leaders = []; toast('تم مسح القائمة بالكامل'); render();
+      };
+      root.querySelectorAll('[data-zero-one]').forEach(b=>b.onclick=async ()=>{
+        await setDoc(doc(db, 'leaderboard', b.dataset.zeroOne), { score: 0, updatedAt: new Date().toISOString() }, { merge: true });
+        toast('تم تصفير المتسابق'); await loadLeaders(false);
+      });
+      root.querySelectorAll('[data-del-one]').forEach(b=>b.onclick=async ()=>{
+        if(!confirm('حذف هذا المتسابق؟')) return;
+        await deleteDoc(doc(db, 'leaderboard', b.dataset.delOne));
+        toast('تم الحذف'); await loadLeaders(false);
+      });
+    }
+  }
+
+  root.querySelector('#back-x')?.addEventListener('click', ()=>go('home'));
 }
 
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{ state.tab=b.dataset.tab; save(); render(); if(state.tab==='leaders') loadLeaders(false); });
+document.getElementById('go-home').onclick = ()=>go('home');
+document.getElementById('theme-btn').onclick = ()=>{ state.theme = state.theme==='dark'?'light':'dark'; save(); syncChrome(); };
+document.getElementById('accent-btn').onclick = ()=>{ state.accent = state.accent==='en-GB'?'en-US':'en-GB'; save(); syncChrome(); toast(state.accent); };
 document.getElementById('google-btn').onclick = async ()=>{
   if(currentUser){ await signOut(auth); toast('تم تسجيل الخروج'); }
   else { await signInGoogle(); }
-};
-document.getElementById('theme-btn').onclick = ()=>{ state.theme = state.theme==='dark'?'light':'dark'; save(); syncChrome(); };
-document.getElementById('accent-btn').onclick = ()=>{ state.accent = state.accent==='en-GB'?'en-US':'en-GB'; save(); syncChrome(); toast(state.accent); };
-document.getElementById('reset-btn').onclick = async ()=>{
-  state.xp = 0; state.streak = 0; state.done = {}; state.srs = []; state.storyAnswered = null;
-  save(); syncChrome(); await pushScore(true); await loadLeaders(false); render(); toast('تم التصفير');
 };
 document.getElementById('modal').onclick = e=>{ if(e.target.id==='modal') e.currentTarget.classList.remove('open'); };
 
 if(auth){
   onAuthStateChanged(auth, async user=>{
-    currentUser = user;
-    syncChrome();
-    if(user){ await pullCloudProgress(user.uid); }
+    currentUser = user; syncChrome();
+    if(user) await pullCloudProgress(user.uid);
     await loadLeaders(false);
+    render();
   });
 }
 render();
